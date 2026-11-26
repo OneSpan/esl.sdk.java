@@ -9,6 +9,7 @@ public class AccountSystemSettingsPropertyBuilder {
     private String signingDateDefaultFormat;
     private Boolean signingDateAllowSenderChange;
     private Boolean signingDateAllowCustomPattern;
+    private Integer expiryWarningDays;
 
     /**
      * Creates a new Account System Setting Properties builder.
@@ -99,6 +100,21 @@ public class AccountSystemSettingsPropertyBuilder {
         return this;
     }
 
+    /**
+     * Set expiryWarningDays in AccountSystemSettingProperties: how many days before the expiry date
+     * of a transaction its signers get the expiry warning. With 1, the warning goes out on the day
+     * before the expiry date.
+     * The server refuses a value outside 1 to 10 with HTTP 400
+     * ({@code errors.validation.systemSettings.invalid_expiryWarningDays}). If the Organization of
+     * the account locks the setting, a save that changes the value fails with HTTP 400
+     * ({@code setting.locked}). A save without this value keeps the value of the account.
+     * @return This
+     */
+    public AccountSystemSettingsPropertyBuilder withExpiryWarningDays(Integer value) {
+        expiryWarningDays = value;
+        return this;
+    }
+
     public com.silanis.esl.sdk.AccountSystemSettingProperties build() {
         com.silanis.esl.sdk.AccountSystemSettingProperties result = new com.silanis.esl.sdk.AccountSystemSettingProperties();
         result.setLoginSessionTimeout( loginSessionTimeout );
@@ -108,6 +124,7 @@ public class AccountSystemSettingsPropertyBuilder {
         result.setSigningDateDefaultFormat( signingDateDefaultFormat );
         result.setSigningDateAllowSenderChange( signingDateAllowSenderChange );
         result.setSigningDateAllowCustomPattern( signingDateAllowCustomPattern );
+        result.setExpiryWarningDays( expiryWarningDays );
         return result;
     }
 }

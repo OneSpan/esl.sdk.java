@@ -63,4 +63,40 @@ public class AccountSystemSettingsPropertyBuilderTest {
 
         assertThat(payload, not(containsString("signingDate")));
     }
+
+    @Test
+    public void payloadNeverHasExpiryWarningDaysDefault() throws Exception {
+        AccountSystemSettingProperties properties = newAccountSystemSettingsPropertyBuilder()
+                .withExpiryWarningDays(7)
+                .build();
+        properties.setExpiryWarningDaysDefault(4);
+
+        String payload = JacksonUtil.serialize(properties);
+
+        assertThat(payload, containsString("\"expiryWarningDays\":7"));
+        assertThat(payload, not(containsString("expiryWarningDaysDefault")));
+    }
+
+    @Test
+    public void payloadLeavesOutExpiryWarningDaysThatIsNotSet() throws Exception {
+        AccountSystemSettingProperties properties = newAccountSystemSettingsPropertyBuilder()
+                .withSessionTimeoutWarning(200000)
+                .build();
+
+        String payload = JacksonUtil.serialize(properties);
+
+        assertThat(properties.getExpiryWarningDays(), is(nullValue()));
+        assertThat(properties.getExpiryWarningDaysDefault(), is(nullValue()));
+        assertThat(payload, not(containsString("expiryWarningDays")));
+    }
+
+    @Test
+    public void buildWithExpiryWarningDays() {
+        AccountSystemSettingProperties properties = newAccountSystemSettingsPropertyBuilder()
+                .withExpiryWarningDays(7)
+                .build();
+
+        assertThat(properties.getExpiryWarningDays(), is(7));
+        assertThat(properties.getExpiryWarningDaysDefault(), is(nullValue()));
+    }
 }
