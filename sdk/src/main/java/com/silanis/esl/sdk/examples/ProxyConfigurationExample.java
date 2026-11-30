@@ -5,8 +5,6 @@ import com.silanis.esl.sdk.DocumentType;
 import com.silanis.esl.sdk.EslClient;
 import com.silanis.esl.sdk.PackageId;
 import com.silanis.esl.sdk.ProxyConfiguration;
-import org.littleshoot.proxy.HttpProxyServer;
-import org.littleshoot.proxy.ProxyAuthenticator;
 
 import java.text.SimpleDateFormat;
 import java.util.Collections;
@@ -18,10 +16,13 @@ import static com.silanis.esl.sdk.builder.ProxyConfigurationBuilder.newProxyConf
 import static com.silanis.esl.sdk.builder.SignatureBuilder.signatureFor;
 import static com.silanis.esl.sdk.builder.SignerBuilder.newSignerWithEmail;
 import static org.joda.time.DateMidnight.now;
-import static org.littleshoot.proxy.impl.DefaultHttpProxyServer.bootstrap;
 
 /**
  * Created by whou on 08/12/14.
+ * <p>
+ * Shows how to connect to OneSpan Sign through an HTTP proxy, with and without proxy credentials.
+ * The proxies (proxy.host/proxy.port and proxyWithCredentials.host/proxyWithCredentials.port) are expected
+ * to be provided and running already.
  */
 public class ProxyConfigurationExample extends SDKSample {
 
@@ -46,8 +47,6 @@ public class ProxyConfigurationExample extends SDKSample {
     }
 
     public void execute() {
-        HttpProxyServer httpProxyServer = bootstrap().withPort(proxyPort).start();
-
         DocumentPackage package1 = newPackageNamed(getPackageName())
                 .describedAs("This is a package created using OneSpan Sign SDK")
                 .expiresAt(now().plusMonths(1).toDate())
@@ -68,9 +67,6 @@ public class ProxyConfigurationExample extends SDKSample {
         eslClientWithHttpProxy.signDocuments(packageId1, "signer1");
 
         retrievedPackage1 = eslClientWithHttpProxy.getPackage(packageId1);
-        httpProxyServer.stop();
-
-        HttpProxyServer httpProxyWithCredentialsServer = startHttpProxyWithCredentials(proxyWithCredentialsPort);
 
         DocumentPackage package2 = newPackageNamed("ProxyConfigurationExample2 " + new SimpleDateFormat("HH:mm:ss").format(new Date()))
                 .describedAs("This is a package created using OneSpan Sign SDK")
@@ -92,21 +88,5 @@ public class ProxyConfigurationExample extends SDKSample {
         eslClientWithHttpProxyHasCredentials.signDocuments(packageId2, "signer2");
 
         retrievedPackage2 = eslClientWithHttpProxyHasCredentials.getPackage(packageId2);
-        httpProxyWithCredentialsServer.stop();
-    }
-
-    private HttpProxyServer startHttpProxyWithCredentials(int port) {
-        return bootstrap().
-                withPort(port).withProxyAuthenticator(new ProxyAuthenticator() {
-            @Override
-            public boolean authenticate(String s1, String s2) {
-                return proxyUserName.equals(s1) && proxyPassword.equals(s2);
-            }
-
-            @Override
-            public String getRealm() {
-                return null;
-            }
-        }).start();
     }
 }
