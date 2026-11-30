@@ -823,7 +823,8 @@ public class EslClient {
     /**
      * The signer tells the server that they finished uploading their attachments. With the Task Order
      * {@link AttachmentFlow#APPROVAL_REQUIRED_BEFORE_SIGNING}, it submits the attachment requirements of the signer
-     * for the review of the sender. With the other Task Orders, it changes no status.
+     * for the review of the sender. With {@link AttachmentFlow#UPLOAD_BEFORE_SIGNING}, it completes them. With
+     * {@link AttachmentFlow#UPLOAD_AFTER_SIGNING}, it changes no status.
      *
      * @param packageId the package ID
      * @param signerId  the ID of the signer who finished their uploads
