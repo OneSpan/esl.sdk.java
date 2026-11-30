@@ -35,6 +35,7 @@ public class DocumentPackageSettings {
     private Set<String> linkParameters = null;
     private Boolean expandLeftMenu = null;
     private Integer maxAttachmentFiles = null;
+    private AttachmentFlow attachmentFlow = null;
     private Boolean showNseOverview = null;
     private Boolean showNseLogoInIframe = null;
 
@@ -271,6 +272,14 @@ public class DocumentPackageSettings {
 
     public void setExpandLeftMenu(Boolean expandLeftMenu) {
         this.expandLeftMenu = expandLeftMenu;
+    }
+
+    public AttachmentFlow getAttachmentFlow() {
+        return attachmentFlow;
+    }
+
+    public void setAttachmentFlow(AttachmentFlow attachmentFlow) {
+        this.attachmentFlow = attachmentFlow;
     }
 
     public Integer getMaxAttachmentFiles() {

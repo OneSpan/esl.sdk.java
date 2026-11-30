@@ -1,5 +1,6 @@
 package com.silanis.esl.sdk.builder;
 
+import com.silanis.esl.sdk.AttachmentFlow;
 import com.silanis.esl.sdk.CeremonyLayoutSettings;
 import com.silanis.esl.sdk.DocumentPackageSettings;
 import com.silanis.esl.sdk.IntegrationFrameworkWorkflow;
@@ -41,6 +42,7 @@ public class DocumentPackageSettingsBuilder {
     private Integer remainingDays = null;
     private Boolean showNseHelp = null;
     private Integer maxAttachmentFiles = null;
+    private AttachmentFlow attachmentFlow = null;
     private Boolean showNseOverview = null;
     private Boolean showNseLogoInIframe = null;
 
@@ -525,6 +527,22 @@ public class DocumentPackageSettingsBuilder {
     }
 
     /**
+     * Sets the Task Order of the package: when signers upload their attachments, and whether the sender must accept
+     * them before anyone signs. A value other than {@link AttachmentFlow#UPLOAD_AFTER_SIGNING} needs the Flexible
+     * Attachment Flow on the account.
+     * <p>
+     * DEFAULT: null. The package keeps its stored value, or a new package takes the account default.
+     * <p>
+     *
+     * @param attachmentFlow the Task Order
+     * @return This
+     */
+    public DocumentPackageSettingsBuilder withAttachmentFlow(AttachmentFlow attachmentFlow) {
+        this.attachmentFlow = attachmentFlow;
+        return this;
+    }
+
+    /**
      * Show NSE Overview.
      *
      * @return This
@@ -603,6 +621,7 @@ public class DocumentPackageSettingsBuilder {
         result.setDefaultTimeBasedExpiry(defaultTimeBasedExpiry);
         result.setRemainingDays(remainingDays);
         result.setMaxAttachmentFiles(maxAttachmentFiles);
+        result.setAttachmentFlow(attachmentFlow);
         result.setShowNseHelp(showNseHelp);
         result.setCeremonyLayoutSettings(ceremonyLayoutSettings);
         result.setExpandLeftMenu(expandLeftMenu);

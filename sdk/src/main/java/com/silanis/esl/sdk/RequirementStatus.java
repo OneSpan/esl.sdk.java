@@ -10,6 +10,12 @@ public class RequirementStatus extends EslEnumeration {
     public static final RequirementStatus INCOMPLETE = new RequirementStatus("INCOMPLETE", "INCOMPLETE", 0);
     public static final RequirementStatus REJECTED = new RequirementStatus("REJECTED", "REJECTED", 1);
     public static final RequirementStatus COMPLETE = new RequirementStatus("COMPLETE", "COMPLETE", 2);
+    /**
+     * With the Task Order {@link AttachmentFlow#APPROVAL_REQUIRED_BEFORE_SIGNING}: the signer finished their uploads
+     * and the requirement waits for the sender to accept or reject it. Only the signer sets it, by finishing their
+     * uploads.
+     */
+    public static final RequirementStatus SUBMITTED = new RequirementStatus("SUBMITTED", "SUBMITTED", 3);
 
     /**
      * DO NOT USE! This is an internal implementation concern. It is there to avoid crashes in existing code when new values are added to the enumerations
@@ -28,6 +34,7 @@ public class RequirementStatus extends EslEnumeration {
         sdkValues.put(INCOMPLETE.name(), INCOMPLETE);
         sdkValues.put(REJECTED.name(), REJECTED);
         sdkValues.put(COMPLETE.name(), COMPLETE);
+        sdkValues.put(SUBMITTED.name(), SUBMITTED);
     }
 
     private RequirementStatus(String apiValue, String sdkValue, int index) {

@@ -208,6 +208,33 @@ public class AttachmentRequirementService extends EslComponent {
         }
     }
 
+    /**
+     * The signer tells the server that they finished uploading their attachments.
+     * <p>
+     * With the Task Order {@link com.silanis.esl.sdk.AttachmentFlow#APPROVAL_REQUIRED_BEFORE_SIGNING}, it submits the
+     * attachment requirements of the signer for the review of the sender: a required requirement that is INCOMPLETE
+     * becomes SUBMITTED, and an optional requirement that is INCOMPLETE or REJECTED becomes COMPLETE. With the other
+     * Task Orders, it changes no status.
+     *
+     * @param packageId       the package ID
+     * @param signerSessionId the session ID of the signer
+     */
+    public void finishAttachmentUploads(PackageId packageId, String signerSessionId) {
+        SignerRestClient signerClient = new SignerRestClient(signerSessionId, true);
+
+        String path = new UrlTemplate(getBaseUrl()).urlFor(UrlTemplate.ATTACHMENT_UPLOADS_COMPLETED_PATH)
+                .replace("{packageId}", packageId.getId())
+                .build();
+
+        try {
+            signerClient.post(path, null);
+        } catch (RequestException e) {
+            throw new EslServerException("Could not finish the attachment uploads of the signer.", e);
+        } catch (Exception e) {
+            throw new EslException("Could not finish the attachment uploads of the signer. Exception: " + e.getMessage());
+        }
+    }
+
     public List<AttachmentVerificationResult> getAttachmentVerificationResults(PackageId packageId) {
         String path = new UrlTemplate(getBaseUrl())
                 .urlFor(UrlTemplate.ATTACHMENT_VERIFICATION_RESULTS_PATH)

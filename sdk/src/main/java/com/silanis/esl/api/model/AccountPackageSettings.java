@@ -65,6 +65,8 @@ public class AccountPackageSettings extends Model
     public static final String FIELD_MAX_ATTACHMENT_FILES = "maxAttachmentFiles";
     @JsonIgnore
     public static final String FIELD_FONT_SIZE = "fontSize";
+    @JsonIgnore
+    public static final String FIELD_ATTACHMENT_FLOW = "attachmentFlow";
 
     protected Boolean _ada = false;
     protected Boolean _declineButton = true;
@@ -94,6 +96,7 @@ public class AccountPackageSettings extends Model
     protected Boolean _navigator = false;
     protected Integer _maxAttachmentFiles = 0;
     protected Integer _fontSize = 12;
+    protected String _attachmentFlow = null;
 
     // Empty Constructor
     public AccountPackageSettings() {}
@@ -590,4 +593,22 @@ public class AccountPackageSettings extends Model
         return this;
     }
 
+
+    public AccountPackageSettings setAttachmentFlow(String value) {
+        this._attachmentFlow = value;
+        setDirty(FIELD_ATTACHMENT_FLOW);
+        return this;
+    }
+
+    @JsonIgnore
+    public AccountPackageSettings safeSetAttachmentFlow(String value) {
+        if (value != null) {
+            this.setAttachmentFlow(value);
+        }
+        return this;
+    }
+
+    public String getAttachmentFlow() {
+        return _attachmentFlow;
+    }
 }

@@ -59,6 +59,7 @@ public class AttachmentRequirementConverter {
         result.setFiles(getApiAttachmentFiles());
         result.safeSetAttachmentType(sdkAttachmentRequirement.getAttachmentType());
         result.safeSetExtractionEnabled(sdkAttachmentRequirement.getExtractionEnabled());
+        result.safeSetVersion(sdkAttachmentRequirement.getVersion());
 
         if (sdkAttachmentRequirement.getStatus() == null) {
             result.setStatus("INCOMPLETE");
@@ -91,6 +92,7 @@ public class AttachmentRequirementConverter {
             result.setFiles(getSdkAttachmentFiles());
             result.setAttachmentType(apiAttachmentRequirement.getAttachmentType());
             result.setExtractionEnabled(apiAttachmentRequirement.getExtractionEnabled());
+            result.setVersion(apiAttachmentRequirement.getVersion());
 
             return result;
         }
