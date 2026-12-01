@@ -151,10 +151,12 @@ public class DocumentPackageConverterTest implements ConverterTest {
     @Test
     public void convertPackageWithTwoSignersWithoutEmailAssignsSignaturesById() {
         sdkDocumentPackage1 = PackageBuilder.newPackageNamed("Signers without email")
-                .withSigner(newSignerWithoutEmail(FIRST_SIGNER_ID)
+                .withSigner(newSignerWithoutEmail()
+                        .withCustomId(FIRST_SIGNER_ID)
                         .withFirstName("John")
                         .withLastName("Smith"))
-                .withSigner(newSignerWithoutEmail(SECOND_SIGNER_ID)
+                .withSigner(newSignerWithoutEmail()
+                        .withCustomId(SECOND_SIGNER_ID)
                         .withFirstName("Jane")
                         .withLastName("Doe"))
                 .withDocument(newDocumentWithName("Contract")

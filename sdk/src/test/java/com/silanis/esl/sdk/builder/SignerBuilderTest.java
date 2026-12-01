@@ -20,6 +20,7 @@ import static org.hamcrest.MatcherAssert.assertThat;
 import static org.hamcrest.Matchers.contains;
 import static org.hamcrest.Matchers.is;
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertNull;
 
 @RunWith(Enclosed.class)
 public class SignerBuilderTest {
@@ -433,29 +434,22 @@ public class SignerBuilderTest {
     public static class SignerWithoutEmailTest {
 
         @Test
-        public void buildSignerWithEmptyEmailAndSignerId() {
-            Signer signer = newSignerWithoutEmail("signer1").withFirstName("John").withLastName("Smith").build();
+        public void buildSignerWithEmptyEmail() {
+            Signer signer = newSignerWithoutEmail().withFirstName("John").withLastName("Smith").build();
 
             assertEquals("", signer.getEmail());
-            assertEquals("signer1", signer.getId());
+            assertNull(signer.getId());
             assertEquals("John", signer.getFirstName());
             assertEquals("Smith", signer.getLastName());
             assertThat("A signer without email must not be a placeholder", signer.isPlaceholderSigner(), is(false));
         }
 
-        @Test(expected = EslException.class)
-        public void signerIdCannotBeNull() {
-            newSignerWithoutEmail(null);
-        }
+        @Test
+        public void buildSignerWithEmptyEmailAndCustomId() {
+            Signer signer = newSignerWithoutEmail().withCustomId("signer1").withFirstName("John").withLastName("Smith").build();
 
-        @Test(expected = EslException.class)
-        public void signerIdCannotBeBlank() {
-            newSignerWithoutEmail(" ");
-        }
-
-        @Test(expected = EslException.class)
-        public void signerIdCannotBeRemovedLater() {
-            newSignerWithoutEmail("signer1").withCustomId(null).withFirstName("John").withLastName("Smith").build();
+            assertEquals("", signer.getEmail());
+            assertEquals("signer1", signer.getId());
         }
     }
 }

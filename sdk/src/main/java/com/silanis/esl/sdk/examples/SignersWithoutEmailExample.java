@@ -13,7 +13,7 @@ import static com.silanis.esl.sdk.builder.SignerBuilder.newSignerWithoutEmail;
  * Creates a package with two signers without email and reads it back.
  * <p>
  * Requires an account with the optionalSignerEmail account feature ON.
- * Each signer is created with its signer id, and its signatures are assigned by that id ({@code signatureFor(new Placeholder(id))}), not by email.
+ * Each signer is created with a custom id, and its signatures are assigned by that id ({@code signatureFor(new Placeholder(id))}), not by email.
  */
 public class SignersWithoutEmailExample extends SDKSample {
 
@@ -29,10 +29,12 @@ public class SignersWithoutEmailExample extends SDKSample {
     public void execute() {
         DocumentPackage superDuperPackage = newPackageNamed(getPackageName())
                 .describedAs("This example creates a package with two signers without email")
-                .withSigner(newSignerWithoutEmail(FIRST_SIGNER_ID)
+                .withSigner(newSignerWithoutEmail()
+                        .withCustomId(FIRST_SIGNER_ID)
                         .withFirstName("John")
                         .withLastName("Smith"))
-                .withSigner(newSignerWithoutEmail(SECOND_SIGNER_ID)
+                .withSigner(newSignerWithoutEmail()
+                        .withCustomId(SECOND_SIGNER_ID)
                         .withFirstName("Jane")
                         .withLastName("Doe"))
                 .withDocument(newDocumentWithName(DOCUMENT_NAME)
