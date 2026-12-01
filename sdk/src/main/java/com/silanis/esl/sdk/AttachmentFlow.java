@@ -6,7 +6,8 @@ package com.silanis.esl.sdk;
  *
  * <ul>
  *     <li>{@link #UPLOAD_AFTER_SIGNING}: signers sign, then upload their attachments.</li>
- *     <li>{@link #UPLOAD_BEFORE_SIGNING}: a signer uploads their required attachments before they can sign.</li>
+ *     <li>{@link #UPLOAD_BEFORE_SIGNING}: a signer uploads their required attachments and finishes their uploads before
+ *     they can sign. There is no sender review.</li>
  *     <li>{@link #APPROVAL_REQUIRED_BEFORE_SIGNING}: signers upload and submit their attachments, and the sender
  *     accepts or rejects each one. Signing opens when the sender has accepted every required attachment.</li>
  * </ul>

@@ -16,7 +16,8 @@ import static com.silanis.esl.sdk.builder.PackageBuilder.newPackageNamed;
 
 /**
  * The Flexible Attachment Flow with the Task Order UPLOAD_BEFORE_SIGNING: the signer uploads their required
- * attachments before they can sign, with no sender review. The account needs the Flexible Attachment Flow on.
+ * attachments and finishes their uploads before they can sign, with no sender review. The account needs the Flexible
+ * Attachment Flow on.
  */
 public class FlexibleAttachmentFlowUploadBeforeSigningExample extends SDKSample {
 
@@ -25,7 +26,7 @@ public class FlexibleAttachmentFlowUploadBeforeSigningExample extends SDKSample 
     public static final String ATTACHMENT_FILE_NAME = "Driver's license.pdf";
 
     public AttachmentFlow retrievedAttachmentFlow;
-    public RequirementStatus statusAfterUpload;
+    public RequirementStatus statusAfterUpload, statusAfterFinish;
 
     public static void main(String... args) {
         new FlexibleAttachmentFlowUploadBeforeSigningExample().run();
@@ -55,11 +56,15 @@ public class FlexibleAttachmentFlowUploadBeforeSigningExample extends SDKSample 
         packageId = eslClient.createAndSendPackage(documentPackage);
         retrievedAttachmentFlow = eslClient.getPackage(packageId).getSettings().getAttachmentFlow();
 
-        // The signer uploads the required attachment, then signs.
+        // The signer uploads the required attachment: it stays INCOMPLETE until they finish their uploads.
         String attachmentId = eslClient.getPackage(packageId).getSigner(email1).getAttachmentRequirement(ATTACHMENT_NAME).getId();
         byte[] file = new StreamDocumentSource(getClass().getClassLoader().getResourceAsStream("document.pdf")).content();
         eslClient.uploadAttachment(packageId, attachmentId, ATTACHMENT_FILE_NAME, file, SIGNER_ID);
         statusAfterUpload = eslClient.getPackage(packageId).getSigner(email1).getAttachmentRequirement(ATTACHMENT_NAME).getStatus();
+
+        // Finishing the uploads completes the attachment and opens signing.
+        eslClient.finishAttachmentUploads(packageId, SIGNER_ID);
+        statusAfterFinish = eslClient.getPackage(packageId).getSigner(email1).getAttachmentRequirement(ATTACHMENT_NAME).getStatus();
 
         eslClient.signDocuments(packageId, SIGNER_ID);
     }
