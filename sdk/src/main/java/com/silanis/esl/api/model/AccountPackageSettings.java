@@ -593,6 +593,9 @@ public class AccountPackageSettings extends Model
         return this;
     }
 
+    public String getAttachmentFlow() {
+        return _attachmentFlow;
+    }
 
     public AccountPackageSettings setAttachmentFlow(String value) {
         this._attachmentFlow = value;
@@ -606,9 +609,5 @@ public class AccountPackageSettings extends Model
             this.setAttachmentFlow(value);
         }
         return this;
-    }
-
-    public String getAttachmentFlow() {
-        return _attachmentFlow;
     }
 }

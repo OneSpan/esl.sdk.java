@@ -227,6 +227,10 @@ public class AttachmentRequirement extends Entity
         return files;
     }
 
+    public Integer getVersion() {
+        return _version;
+    }
+
     public AttachmentRequirement setVersion(Integer value) {
         this._version = value;
         setDirty(FIELD_VERSION);
@@ -239,9 +243,5 @@ public class AttachmentRequirement extends Entity
             this.setVersion(value);
         }
         return this;
-    }
-
-    public Integer getVersion() {
-        return _version;
     }
 }

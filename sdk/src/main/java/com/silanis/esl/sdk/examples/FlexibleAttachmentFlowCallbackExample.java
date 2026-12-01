@@ -3,7 +3,6 @@ package com.silanis.esl.sdk.examples;
 import com.silanis.esl.sdk.AttachmentFlow;
 import com.silanis.esl.sdk.DocumentPackage;
 import com.silanis.esl.sdk.DocumentType;
-import com.silanis.esl.sdk.RequirementStatus;
 import com.silanis.esl.sdk.Signer;
 import com.silanis.esl.sdk.builder.DocumentBuilder;
 import com.silanis.esl.sdk.builder.DocumentPackageSettingsBuilder;
