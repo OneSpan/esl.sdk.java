@@ -116,4 +116,13 @@ public class FlexibleAttachmentFlowTest {
         assertThat(sent.getVersion(), nullValue());
         assertThat(Serialization.toJson(sent), not(containsString("version")));
     }
+
+    @Test
+    public void theFlexibleAttachmentFlowEventsAreNotificationEvents() {
+        String[] events = {"ATTACHMENTS_SUBMITTED", "ATTACHMENTS_REVIEW_REQUIRED", "ATTACHMENT_ACCEPTED",
+                "ATTACHMENT_REJECTED", "ATTACHMENTS_RELEASED"};
+        for (String event : events) {
+            assertThat(NotificationEvent.valueOf(event).name(), is(event));
+        }
+    }
 }
