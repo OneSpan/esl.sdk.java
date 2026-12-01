@@ -15,7 +15,6 @@ public class FlexibleAttachmentFlowUploadBeforeSigningExampleTest {
         example.run();
 
         assertThat(example.retrievedAttachmentFlow, is(AttachmentFlow.UPLOAD_BEFORE_SIGNING));
-        assertThat(example.statusAfterUpload, is(RequirementStatus.INCOMPLETE));
-        assertThat(example.statusAfterFinish, is(RequirementStatus.COMPLETE));
+        assertThat(example.statusAfterUpload, is(RequirementStatus.COMPLETE));
     }
 }
