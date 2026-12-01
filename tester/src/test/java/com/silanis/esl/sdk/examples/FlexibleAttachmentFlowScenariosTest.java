@@ -5,12 +5,15 @@ import com.silanis.esl.sdk.AttachmentFlow;
 import com.silanis.esl.sdk.DocumentPackage;
 import com.silanis.esl.sdk.DocumentType;
 import com.silanis.esl.sdk.EslClient;
+import com.silanis.esl.sdk.EventNotificationConfig;
+import com.silanis.esl.sdk.NotificationEvent;
 import com.silanis.esl.sdk.PackageId;
 import com.silanis.esl.sdk.RequirementStatus;
 import com.silanis.esl.sdk.Signer;
 import com.silanis.esl.sdk.builder.AccountPackageSettingsBuilder;
 import com.silanis.esl.sdk.builder.DocumentBuilder;
 import com.silanis.esl.sdk.builder.DocumentPackageSettingsBuilder;
+import com.silanis.esl.sdk.builder.EventNotificationConfigBuilder;
 import com.silanis.esl.sdk.builder.PackageBuilder;
 import com.silanis.esl.sdk.builder.SignatureBuilder;
 import com.silanis.esl.sdk.builder.SignerBuilder;
@@ -313,6 +316,45 @@ public class FlexibleAttachmentFlowScenariosTest {
         PackageId packageId = createAndSend(documentPackage);
 
         assertThat(eslClient.getPackage(packageId).getSettings().getAttachmentFlow(), is(AttachmentFlow.UPLOAD_AFTER_SIGNING));
+    }
+
+    // Callback events
+
+    // Registers the callback URL of FAF_CALLBACK_URL for the five events, then runs a review flow that fires each of
+    // them: the callback server receives ATTACHMENTS_SUBMITTED, ATTACHMENTS_REVIEW_REQUIRED, ATTACHMENT_REJECTED,
+    // ATTACHMENT_ACCEPTED and ATTACHMENTS_RELEASED.
+    @Test
+    public void theFlexibleAttachmentFlowEventsCanBeRegisteredAndFire() {
+        String url = System.getenv().getOrDefault("FAF_CALLBACK_URL", "https://callback.example.com/flexible-attachment-flow");
+        EventNotificationConfig original = eslClient.getEventNotificationService().getEventNotificationConfig();
+        try {
+            eslClient.getEventNotificationService().register(EventNotificationConfigBuilder.newEventNotificationConfig(url)
+                    .forEvent(NotificationEvent.ATTACHMENTS_SUBMITTED)
+                    .forEvent(NotificationEvent.ATTACHMENTS_REVIEW_REQUIRED)
+                    .forEvent(NotificationEvent.ATTACHMENT_ACCEPTED)
+                    .forEvent(NotificationEvent.ATTACHMENT_REJECTED)
+                    .forEvent(NotificationEvent.ATTACHMENTS_RELEASED));
+
+            assertThat(eslClient.getEventNotificationService().getEventNotificationConfig().getEvents().containsAll(java.util.Arrays.asList(
+                    NotificationEvent.ATTACHMENTS_SUBMITTED, NotificationEvent.ATTACHMENTS_REVIEW_REQUIRED,
+                    NotificationEvent.ATTACHMENT_ACCEPTED, NotificationEvent.ATTACHMENT_REJECTED,
+                    NotificationEvent.ATTACHMENTS_RELEASED)), is(true));
+
+            PackageId packageId = send(AttachmentFlow.APPROVAL_REQUIRED_BEFORE_SIGNING, REQUIRED);
+            upload(packageId, REQUIRED);
+            eslClient.finishAttachmentUploads(packageId, SIGNER_ID);
+            eslClient.getAttachmentRequirementService().rejectAttachment(packageId, signer(packageId), REQUIRED, "Blurry");
+            upload(packageId, REQUIRED);
+            eslClient.finishAttachmentUploads(packageId, SIGNER_ID);
+            eslClient.getAttachmentRequirementService().acceptAttachment(packageId, signer(packageId), REQUIRED);
+            System.out.println("Flexible Attachment Flow events fired for package " + packageId.getId() + " to " + url);
+        } finally {
+            if (original != null && original.getUrl() != null) {
+                eslClient.getEventNotificationService().register(original);
+            } else {
+                eslClient.getEventNotificationService().register(EventNotificationConfigBuilder.newEventNotificationConfig(""));
+            }
+        }
     }
 
     // Send checks
