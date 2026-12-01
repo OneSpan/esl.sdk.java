@@ -28,11 +28,6 @@ public class NotificationEvent extends EslEnumeration {
     public static final NotificationEvent PACKAGE_ARCHIVE = new NotificationEvent("PACKAGE_ARCHIVE", "PACKAGE_ARCHIVE", 18);
     public static final NotificationEvent TEMPLATE_CREATE = new NotificationEvent("TEMPLATE_CREATE", "TEMPLATE_CREATE", 19);
     public static final NotificationEvent DOCUMENT_VIEWED = new NotificationEvent("DOCUMENT_VIEWED", "DOCUMENT_VIEWED", 20);
-    public static final NotificationEvent ATTACHMENTS_SUBMITTED = new NotificationEvent("ATTACHMENTS_SUBMITTED", "ATTACHMENTS_SUBMITTED", 21);
-    public static final NotificationEvent ATTACHMENTS_REVIEW_REQUIRED = new NotificationEvent("ATTACHMENTS_REVIEW_REQUIRED", "ATTACHMENTS_REVIEW_REQUIRED", 22);
-    public static final NotificationEvent ATTACHMENT_ACCEPTED = new NotificationEvent("ATTACHMENT_ACCEPTED", "ATTACHMENT_ACCEPTED", 23);
-    public static final NotificationEvent ATTACHMENT_REJECTED = new NotificationEvent("ATTACHMENT_REJECTED", "ATTACHMENT_REJECTED", 24);
-    public static final NotificationEvent ATTACHMENTS_RELEASED = new NotificationEvent("ATTACHMENTS_RELEASED", "ATTACHMENTS_RELEASED", 25);
 
     /**
      * DO NOT USE! This is an internal implementation concern. It is there to avoid crashes in existing code when new values are added to the enumerations
@@ -69,11 +64,6 @@ public class NotificationEvent extends EslEnumeration {
         sdkValues.put(PACKAGE_ARCHIVE.name(), PACKAGE_ARCHIVE);
         sdkValues.put(TEMPLATE_CREATE.name(), TEMPLATE_CREATE);
         sdkValues.put(DOCUMENT_VIEWED.name(), DOCUMENT_VIEWED);
-        sdkValues.put(ATTACHMENTS_SUBMITTED.name(), ATTACHMENTS_SUBMITTED);
-        sdkValues.put(ATTACHMENTS_REVIEW_REQUIRED.name(), ATTACHMENTS_REVIEW_REQUIRED);
-        sdkValues.put(ATTACHMENT_ACCEPTED.name(), ATTACHMENT_ACCEPTED);
-        sdkValues.put(ATTACHMENT_REJECTED.name(), ATTACHMENT_REJECTED);
-        sdkValues.put(ATTACHMENTS_RELEASED.name(), ATTACHMENTS_RELEASED);
     }
 
     private NotificationEvent(String apiValue, String sdkValue, int index) {
