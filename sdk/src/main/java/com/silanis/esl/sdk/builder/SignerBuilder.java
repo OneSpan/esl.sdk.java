@@ -128,6 +128,15 @@ public final class SignerBuilder {
     }
 
     /**
+     * <p>Creates a SignerBuilder object for a signer without email. Requires the optionalSignerEmail account feature.</p>
+     *
+     * @return the signer builder itself
+     */
+    public static SignerBuilder newSignerWithoutEmail() {
+        return new SignerBuilder(StringUtils.EMPTY);
+    }
+
+    /**
      * <p>Creates a SignerBuilder object.</p>
      *
      * @param groupId the group ID.
