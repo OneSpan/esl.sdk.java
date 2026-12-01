@@ -19,7 +19,6 @@
         <!-- Run test classes in a deterministic alphabetical order (Surefire defaults to filesystem order) -->
         <surefire.runOrder>alphabetical</surefire.runOrder>
         <jackson.version>2.21.4</jackson.version>
-        <netty.version>4.1.141.Final</netty.version>
     </properties>
 
     <profiles>
@@ -191,14 +190,6 @@
                 <type>pom</type>
                 <scope>import</scope>
             </dependency>
-            <!-- Override the vulnerable Netty 4.1.95.Final pulled in transitively by littleproxy -->
-            <dependency>
-                <groupId>io.netty</groupId>
-                <artifactId>netty-bom</artifactId>
-                <version>${netty.version}</version>
-                <type>pom</type>
-                <scope>import</scope>
-            </dependency>
         </dependencies>
     </dependencyManagement>
 
@@ -247,17 +238,6 @@
             <groupId>commons-io</groupId>
             <artifactId>commons-io</artifactId>
             <version>2.14.0</version>
-        </dependency>
-        <dependency>
-            <groupId>xyz.rogfam</groupId>
-            <artifactId>littleproxy</artifactId>
-            <version>2.0.7</version>
-            <exclusions>
-                <exclusion>
-                    <groupId>io.netty</groupId>
-                    <artifactId>netty-all</artifactId>
-                </exclusion>
-            </exclusions>
         </dependency>
 
         <!-- https://mvnrepository.com/artifact/org.apache.commons/commons-lang3 -->
