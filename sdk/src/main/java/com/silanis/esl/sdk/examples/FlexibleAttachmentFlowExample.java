@@ -11,36 +11,27 @@ import com.silanis.esl.sdk.builder.SignatureBuilder;
 import com.silanis.esl.sdk.builder.SignerBuilder;
 import com.silanis.esl.sdk.builder.internal.StreamDocumentSource;
 
-import java.io.InputStream;
-
 import static com.silanis.esl.sdk.builder.AttachmentRequirementBuilder.newAttachmentRequirementWithName;
 import static com.silanis.esl.sdk.builder.PackageBuilder.newPackageNamed;
 
 /**
- * The Flexible Attachment Flow with the Task Order APPROVAL_REQUIRED_BEFORE_SIGNING: the signer uploads and submits
- * their attachment, and the sender accepts it before the signer can sign. The account needs the Flexible Attachment
- * Flow on.
+ * The Flexible Attachment Flow with the Task Order APPROVAL_REQUIRED_BEFORE_SIGNING: the signer uploads their
+ * attachments and finishes their uploads, and the sender accepts the required attachment before the signer can sign.
+ * The account needs the Flexible Attachment Flow on.
  */
 public class FlexibleAttachmentFlowExample extends SDKSample {
 
     public static final String SIGNER_ID = "signerId";
-    public static final String ATTACHMENT_NAME = "Driver's license";
+    public static final String REQUIRED_ATTACHMENT = "Driver's license";
+    public static final String OPTIONAL_ATTACHMENT = "Reference letter";
     public static final String ATTACHMENT_FILE_NAME = "Driver's license.pdf";
 
     public AttachmentFlow retrievedAttachmentFlow;
-    public RequirementStatus statusAfterUpload;
-    public RequirementStatus statusAfterFinish;
-    public RequirementStatus statusAfterAccept;
+    public RequirementStatus statusAfterUpload, statusAfterFinish, optionalStatusAfterFinish, statusAfterAccept;
     public Integer versionAfterFinish;
-
-    private final InputStream attachmentInputStream;
 
     public static void main(String... args) {
         new FlexibleAttachmentFlowExample().run();
-    }
-
-    public FlexibleAttachmentFlowExample() {
-        this.attachmentInputStream = this.getClass().getClassLoader().getResourceAsStream("document-for-anchor-extraction.pdf");
     }
 
     @Override
@@ -49,9 +40,12 @@ public class FlexibleAttachmentFlowExample extends SDKSample {
                 .withFirstName("John")
                 .withLastName("Smith")
                 .withCustomId(SIGNER_ID)
-                .withAttachmentRequirement(newAttachmentRequirementWithName(ATTACHMENT_NAME)
+                .withAttachmentRequirement(newAttachmentRequirementWithName(REQUIRED_ATTACHMENT)
                         .withDescription("Please upload a scanned copy of your driver's license.")
                         .isRequiredAttachment()
+                        .build())
+                .withAttachmentRequirement(newAttachmentRequirementWithName(OPTIONAL_ATTACHMENT)
+                        .withDescription("You can upload a reference letter.")
                         .build())
                 .build();
 
@@ -65,25 +59,27 @@ public class FlexibleAttachmentFlowExample extends SDKSample {
                 .build();
 
         packageId = eslClient.createAndSendPackage(documentPackage);
-        retrievedPackage = eslClient.getPackage(packageId);
-        retrievedAttachmentFlow = retrievedPackage.getSettings().getAttachmentFlow();
-
-        String attachmentId = retrievedPackage.getSigner(email1).getAttachmentRequirement(ATTACHMENT_NAME).getId();
+        retrievedAttachmentFlow = eslClient.getPackage(packageId).getSettings().getAttachmentFlow();
 
         // The signer uploads the file: the requirement stays INCOMPLETE.
-        eslClient.uploadAttachment(packageId, attachmentId, ATTACHMENT_FILE_NAME,
-                new StreamDocumentSource(attachmentInputStream).content(), SIGNER_ID);
-        statusAfterUpload = eslClient.getPackage(packageId).getSigner(email1).getAttachmentRequirement(ATTACHMENT_NAME).getStatus();
+        String attachmentId = eslClient.getPackage(packageId).getSigner(email1).getAttachmentRequirement(REQUIRED_ATTACHMENT).getId();
+        byte[] file = new StreamDocumentSource(getClass().getClassLoader().getResourceAsStream("document.pdf")).content();
+        eslClient.uploadAttachment(packageId, attachmentId, ATTACHMENT_FILE_NAME, file, SIGNER_ID);
+        statusAfterUpload = eslClient.getPackage(packageId).getSigner(email1).getAttachmentRequirement(REQUIRED_ATTACHMENT).getStatus();
 
-        // The signer finishes their uploads: the required requirement becomes SUBMITTED.
+        // The signer finishes their uploads: the required attachment becomes SUBMITTED for the sender's review, and
+        // the optional one becomes COMPLETE, with or without a file.
         eslClient.finishAttachmentUploads(packageId, SIGNER_ID);
         Signer signerAfterFinish = eslClient.getPackage(packageId).getSigner(email1);
-        statusAfterFinish = signerAfterFinish.getAttachmentRequirement(ATTACHMENT_NAME).getStatus();
-        versionAfterFinish = signerAfterFinish.getAttachmentRequirement(ATTACHMENT_NAME).getVersion();
+        statusAfterFinish = signerAfterFinish.getAttachmentRequirement(REQUIRED_ATTACHMENT).getStatus();
+        optionalStatusAfterFinish = signerAfterFinish.getAttachmentRequirement(OPTIONAL_ATTACHMENT).getStatus();
+        versionAfterFinish = signerAfterFinish.getAttachmentRequirement(REQUIRED_ATTACHMENT).getVersion();
 
         // The sender accepts it, with the signer as read, so its version goes back to the server.
-        // The last required requirement accepted opens signing.
-        eslClient.getAttachmentRequirementService().acceptAttachment(packageId, signerAfterFinish, ATTACHMENT_NAME);
-        statusAfterAccept = eslClient.getPackage(packageId).getSigner(email1).getAttachmentRequirement(ATTACHMENT_NAME).getStatus();
+        // Accepting the last required attachment opens signing.
+        eslClient.getAttachmentRequirementService().acceptAttachment(packageId, signerAfterFinish, REQUIRED_ATTACHMENT);
+        statusAfterAccept = eslClient.getPackage(packageId).getSigner(email1).getAttachmentRequirement(REQUIRED_ATTACHMENT).getStatus();
+
+        eslClient.signDocuments(packageId, SIGNER_ID);
     }
 }

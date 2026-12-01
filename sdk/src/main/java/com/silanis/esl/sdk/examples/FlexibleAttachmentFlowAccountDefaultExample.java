@@ -1,18 +1,21 @@
 package com.silanis.esl.sdk.examples;
 
 import com.silanis.esl.sdk.AttachmentFlow;
-import com.silanis.esl.sdk.PackageId;
-import com.silanis.esl.sdk.RequirementStatus;
+import com.silanis.esl.sdk.DocumentPackage;
+import com.silanis.esl.sdk.DocumentType;
 import com.silanis.esl.sdk.builder.AccountPackageSettingsBuilder;
+import com.silanis.esl.sdk.builder.DocumentBuilder;
+import com.silanis.esl.sdk.builder.SignatureBuilder;
+import com.silanis.esl.sdk.builder.SignerBuilder;
+
+import static com.silanis.esl.sdk.builder.AttachmentRequirementBuilder.newAttachmentRequirementWithName;
+import static com.silanis.esl.sdk.builder.PackageBuilder.newPackageNamed;
 
 /**
  * The account default Task Order: a new package that sets none takes it. The example sets the default back to
- * UPLOAD_AFTER_SIGNING at the end.
+ * UPLOAD_AFTER_SIGNING at the end. The account needs the Flexible Attachment Flow on.
  */
-public class FlexibleAttachmentFlowAccountDefaultExample extends FlexibleAttachmentFlowSample {
-
-    public static final String SIGNER_ID = "signerId";
-    public static final String PASSPORT = "Passport";
+public class FlexibleAttachmentFlowAccountDefaultExample extends SDKSample {
 
     public AttachmentFlow accountDefault, retrievedAttachmentFlow;
 
@@ -27,7 +30,21 @@ public class FlexibleAttachmentFlowAccountDefaultExample extends FlexibleAttachm
                 .build());
         try {
             accountDefault = eslClient.getAccountConfigService().getAccountPackageSettings().getAttachmentFlow();
-            packageId = eslClient.createAndSendPackage(newPackage(null, signer(email1, SIGNER_ID, requiredAttachment(PASSPORT))));
+
+            // The package does not set a Task Order.
+            DocumentPackage documentPackage = newPackageNamed(getPackageName())
+                    .withSigner(SignerBuilder.newSignerWithEmail(email1)
+                            .withFirstName("John")
+                            .withLastName("Smith")
+                            .withAttachmentRequirement(newAttachmentRequirementWithName("Driver's license")
+                                    .withDescription("Please upload a scanned copy of your driver's license.")
+                                    .isRequiredAttachment()
+                                    .build()))
+                    .withDocument(DocumentBuilder.newDocumentWithName("test document")
+                            .fromStream(documentInputStream1, DocumentType.PDF)
+                            .withSignature(SignatureBuilder.signatureFor(email1)))
+                    .build();
+            packageId = eslClient.createPackage(documentPackage);
             retrievedAttachmentFlow = eslClient.getPackage(packageId).getSettings().getAttachmentFlow();
         } finally {
             eslClient.getAccountConfigService().saveAccountPackageSettings(AccountPackageSettingsBuilder.newAccountPackageSettings()

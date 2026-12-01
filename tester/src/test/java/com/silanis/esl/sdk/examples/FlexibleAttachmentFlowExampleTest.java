@@ -21,6 +21,8 @@ public class FlexibleAttachmentFlowExampleTest {
                 example.statusAfterUpload, is(RequirementStatus.INCOMPLETE));
         assertThat("Finishing the uploads should submit the required requirement.",
                 example.statusAfterFinish, is(RequirementStatus.SUBMITTED));
+        assertThat("Finishing the uploads should complete the optional requirement.",
+                example.optionalStatusAfterFinish, is(RequirementStatus.COMPLETE));
         assertThat("The requirement should have a version.", example.versionAfterFinish, notNullValue());
         assertThat("The sender should accept the requirement.",
                 example.statusAfterAccept, is(RequirementStatus.COMPLETE));

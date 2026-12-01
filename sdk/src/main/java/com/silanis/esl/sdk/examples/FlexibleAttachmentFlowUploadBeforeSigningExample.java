@@ -1,24 +1,31 @@
 package com.silanis.esl.sdk.examples;
 
 import com.silanis.esl.sdk.AttachmentFlow;
-import com.silanis.esl.sdk.PackageId;
+import com.silanis.esl.sdk.DocumentPackage;
+import com.silanis.esl.sdk.DocumentType;
 import com.silanis.esl.sdk.RequirementStatus;
+import com.silanis.esl.sdk.Signer;
+import com.silanis.esl.sdk.builder.DocumentBuilder;
+import com.silanis.esl.sdk.builder.DocumentPackageSettingsBuilder;
+import com.silanis.esl.sdk.builder.SignatureBuilder;
+import com.silanis.esl.sdk.builder.SignerBuilder;
+import com.silanis.esl.sdk.builder.internal.StreamDocumentSource;
+
+import static com.silanis.esl.sdk.builder.AttachmentRequirementBuilder.newAttachmentRequirementWithName;
+import static com.silanis.esl.sdk.builder.PackageBuilder.newPackageNamed;
 
 /**
- * With UPLOAD_BEFORE_SIGNING, the signer uploads their required attachments before they can sign. There is no sender
- * review: an upload completes the attachment. A rejected attachment blocks signing until the signer uploads a new
- * file. With this Task Order the sender can also set the status of an attachment, as with UPLOAD_AFTER_SIGNING.
+ * The Flexible Attachment Flow with the Task Order UPLOAD_BEFORE_SIGNING: the signer uploads their required
+ * attachments before they can sign, with no sender review. The account needs the Flexible Attachment Flow on.
  */
-public class FlexibleAttachmentFlowUploadBeforeSigningExample extends FlexibleAttachmentFlowSample {
+public class FlexibleAttachmentFlowUploadBeforeSigningExample extends SDKSample {
 
     public static final String SIGNER_ID = "signerId";
-    public static final String PASSPORT = "Passport";
-    public static final String REFERENCE_LETTER = "Reference letter";
+    public static final String ATTACHMENT_NAME = "Driver's license";
+    public static final String ATTACHMENT_FILE_NAME = "Driver's license.pdf";
 
     public AttachmentFlow retrievedAttachmentFlow;
-    public RequirementStatus requiredAfterUpload, requiredAfterFinish, optionalAfterFinish, requiredAfterReject, requiredAfterSenderAccept,
-            requiredAfterNewUpload;
-    public String errorSignBeforeUpload, errorSignAfterReject, errorSignAfterNewUpload;
+    public RequirementStatus statusAfterUpload;
 
     public static void main(String... args) {
         new FlexibleAttachmentFlowUploadBeforeSigningExample().run();
@@ -26,31 +33,34 @@ public class FlexibleAttachmentFlowUploadBeforeSigningExample extends FlexibleAt
 
     @Override
     public void execute() {
-        packageId = eslClient.createAndSendPackage(newPackage(AttachmentFlow.UPLOAD_BEFORE_SIGNING,
-                signer(email1, SIGNER_ID, requiredAttachment(PASSPORT), optionalAttachment(REFERENCE_LETTER))));
+        Signer signer = SignerBuilder.newSignerWithEmail(email1)
+                .withFirstName("John")
+                .withLastName("Smith")
+                .withCustomId(SIGNER_ID)
+                .withAttachmentRequirement(newAttachmentRequirementWithName(ATTACHMENT_NAME)
+                        .withDescription("Please upload a scanned copy of your driver's license.")
+                        .isRequiredAttachment()
+                        .build())
+                .build();
+
+        DocumentPackage documentPackage = newPackageNamed(getPackageName())
+                .withSettings(DocumentPackageSettingsBuilder.newDocumentPackageSettings()
+                        .withAttachmentFlow(AttachmentFlow.UPLOAD_BEFORE_SIGNING))
+                .withSigner(signer)
+                .withDocument(DocumentBuilder.newDocumentWithName("test document")
+                        .fromStream(documentInputStream1, DocumentType.PDF)
+                        .withSignature(SignatureBuilder.signatureFor(email1)))
+                .build();
+
+        packageId = eslClient.createAndSendPackage(documentPackage);
         retrievedAttachmentFlow = eslClient.getPackage(packageId).getSettings().getAttachmentFlow();
 
-        errorSignBeforeUpload = errorOf(() -> eslClient.signDocuments(packageId, SIGNER_ID));
+        // The signer uploads the required attachment, then signs.
+        String attachmentId = eslClient.getPackage(packageId).getSigner(email1).getAttachmentRequirement(ATTACHMENT_NAME).getId();
+        byte[] file = new StreamDocumentSource(getClass().getClassLoader().getResourceAsStream("document.pdf")).content();
+        eslClient.uploadAttachment(packageId, attachmentId, ATTACHMENT_FILE_NAME, file, SIGNER_ID);
+        statusAfterUpload = eslClient.getPackage(packageId).getSigner(email1).getAttachmentRequirement(ATTACHMENT_NAME).getStatus();
 
-        upload(packageId, email1, SIGNER_ID, PASSPORT);
-        requiredAfterUpload = status(packageId, email1, PASSPORT);
-
-        // Finishing the uploads changes no status with this Task Order.
-        eslClient.finishAttachmentUploads(packageId, SIGNER_ID);
-        requiredAfterFinish = status(packageId, email1, PASSPORT);
-        optionalAfterFinish = status(packageId, email1, REFERENCE_LETTER);
-
-        eslClient.getAttachmentRequirementService().rejectAttachment(packageId, readSigner(packageId, email1), PASSPORT, "Expired");
-        requiredAfterReject = status(packageId, email1, PASSPORT);
-        errorSignAfterReject = errorOf(() -> eslClient.signDocuments(packageId, SIGNER_ID));
-
-        // The sender can accept the attachment again, then reject it.
-        eslClient.getAttachmentRequirementService().acceptAttachment(packageId, readSigner(packageId, email1), PASSPORT);
-        requiredAfterSenderAccept = status(packageId, email1, PASSPORT);
-        eslClient.getAttachmentRequirementService().rejectAttachment(packageId, readSigner(packageId, email1), PASSPORT, "Expired");
-
-        upload(packageId, email1, SIGNER_ID, PASSPORT);
-        requiredAfterNewUpload = status(packageId, email1, PASSPORT);
-        errorSignAfterNewUpload = errorOf(() -> eslClient.signDocuments(packageId, SIGNER_ID));
+        eslClient.signDocuments(packageId, SIGNER_ID);
     }
 }

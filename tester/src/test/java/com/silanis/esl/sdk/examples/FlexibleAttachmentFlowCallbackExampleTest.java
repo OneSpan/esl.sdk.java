@@ -10,9 +10,7 @@ import static org.hamcrest.CoreMatchers.is;
 import static org.hamcrest.MatcherAssert.assertThat;
 
 /**
- * Needs a callback server (FAF_CALLBACK_URL), and is skipped without one. Where the notification service handles
- * callbacks, the account needs the release flags saveCallbackConfigToNotificationService and newNotificationService off.
- * The callback server receives the five events.
+ * Needs a callback server (FAF_CALLBACK_URL), and is skipped without one. The callback server receives the five events.
  */
 public class FlexibleAttachmentFlowCallbackExampleTest {
 
