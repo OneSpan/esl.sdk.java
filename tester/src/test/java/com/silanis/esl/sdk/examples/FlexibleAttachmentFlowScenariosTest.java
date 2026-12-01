@@ -19,6 +19,7 @@ import com.silanis.esl.sdk.builder.SignatureBuilder;
 import com.silanis.esl.sdk.builder.SignerBuilder;
 import com.silanis.esl.sdk.EslException;
 import com.silanis.esl.sdk.internal.EslServerException;
+import com.silanis.esl.sdk.service.AuthenticationService;
 import com.silanis.esl.sdk.internal.RequestException;
 import org.apache.commons.io.IOUtils;
 import org.junit.After;
@@ -27,6 +28,10 @@ import org.junit.Test;
 
 import java.io.InputStream;
 import java.util.ArrayList;
+import java.util.Collections;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.Future;
 import java.util.List;
 import java.text.SimpleDateFormat;
 import java.util.Date;
@@ -51,6 +56,7 @@ public class FlexibleAttachmentFlowScenariosTest {
     private EslClient eslClient;
     private String signerEmail;
     private String secondSignerEmail;
+    private String webpageUrl;
     private byte[] fileContent;
     private final List<PackageId> created = new ArrayList<>();
 
@@ -66,6 +72,7 @@ public class FlexibleAttachmentFlowScenariosTest {
         eslClient = client.getEslClient();
         signerEmail = client.email1;
         secondSignerEmail = client.email2;
+        webpageUrl = client.webpageUrl;
         try (InputStream in = getClass().getClassLoader().getResourceAsStream("document.pdf")) {
             fileContent = IOUtils.toByteArray(in);
         }
@@ -217,6 +224,80 @@ public class FlexibleAttachmentFlowScenariosTest {
     }
 
     @Test
+    public void taskOrderIsLockedOnceASignerStarted() {
+        PackageId packageId = send(AttachmentFlow.APPROVAL_REQUIRED_BEFORE_SIGNING, REQUIRED);
+        upload(packageId, REQUIRED);
+        eslClient.changePackageStatusToDraft(packageId);
+
+        // An update that does not change the status: the Task Order lock applies.
+        DocumentPackage read = eslClient.getPackage(packageId);
+        read.setStatus(null);
+        read.getSettings().setAttachmentFlow(AttachmentFlow.UPLOAD_AFTER_SIGNING);
+        expectError(() -> eslClient.updatePackage(packageId, read), "error.validation.attachment.taskOrderLocked");
+        assertThat(eslClient.getPackage(packageId).getSettings().getAttachmentFlow(), is(AttachmentFlow.APPROVAL_REQUIRED_BEFORE_SIGNING));
+    }
+
+    @Test
+    public void aSendDoesNotChangeTheTaskOrder() {
+        PackageId packageId = send(AttachmentFlow.APPROVAL_REQUIRED_BEFORE_SIGNING, REQUIRED);
+        upload(packageId, REQUIRED);
+        eslClient.changePackageStatusToDraft(packageId);
+
+        DocumentPackage read = eslClient.getPackage(packageId);
+        read.setStatus(com.silanis.esl.sdk.PackageStatus.SENT);
+        read.getSettings().setAttachmentFlow(AttachmentFlow.UPLOAD_AFTER_SIGNING);
+        eslClient.updatePackage(packageId, read);
+
+        assertThat(eslClient.getPackage(packageId).getSettings().getAttachmentFlow(), is(AttachmentFlow.APPROVAL_REQUIRED_BEFORE_SIGNING));
+    }
+
+    @Test
+    public void finishOnAPackageThatIsNoLongerSentIsRefused() {
+        PackageId packageId = send(AttachmentFlow.APPROVAL_REQUIRED_BEFORE_SIGNING, REQUIRED);
+        upload(packageId, REQUIRED);
+        // The signer session is opened while the package is sent; a draft does not open one.
+        String signerSessionId = new AuthenticationService(webpageUrl).getSessionIdForSignerAuthenticationToken(
+                eslClient.getAuthenticationTokensService().createSignerAuthenticationToken(packageId.getId(), SIGNER_ID));
+        eslClient.changePackageStatusToDraft(packageId);
+
+        expectError(() -> eslClient.getAttachmentRequirementService().finishAttachmentUploads(packageId, signerSessionId),
+                "error.validation.updateAttachments.notActivePackage");
+        assertThat(status(packageId, REQUIRED), is(RequirementStatus.INCOMPLETE));
+    }
+
+    @Test
+    public void uploadsSentTogetherToOneRequirementAreSavedOrRefusedWithAConflict() throws Exception {
+        PackageId packageId = send(AttachmentFlow.APPROVAL_REQUIRED_BEFORE_SIGNING, REQUIRED);
+        String attachmentId = signer(packageId).getAttachmentRequirement(REQUIRED).getId();
+        int before = signer(packageId).getAttachmentRequirement(REQUIRED).getVersion();
+
+        ExecutorService pool = Executors.newFixedThreadPool(4);
+        List<Future<String>> results = new ArrayList<>();
+        for (int i = 0; i < 4; i++) {
+            results.add(pool.submit(() -> {
+                try {
+                    eslClient.uploadAttachment(packageId, attachmentId, FILE_NAME, fileContent, SIGNER_ID);
+                    return "saved";
+                } catch (EslServerException e) {
+                    return e.getServerError().getMessageKey();
+                }
+            }));
+        }
+        List<String> outcomes = new ArrayList<>();
+        for (Future<String> result : results) {
+            outcomes.add(result.get());
+        }
+        pool.shutdown();
+
+        int saved = Collections.frequency(outcomes, "saved");
+        assertThat("each upload is saved or gets 409 resourceConflict: " + outcomes,
+                saved + Collections.frequency(outcomes, "error.conflict.resourceConflict"), is(outcomes.size()));
+        assertThat("at least one upload is saved: " + outcomes, saved > 0, is(true));
+        // Each saved upload changes the version once.
+        assertThat(signer(packageId).getAttachmentRequirement(REQUIRED).getVersion(), is(before + saved));
+    }
+
+    @Test
     public void senderCannotSetSubmitted() {
         PackageId packageId = send(AttachmentFlow.APPROVAL_REQUIRED_BEFORE_SIGNING, REQUIRED);
         upload(packageId, REQUIRED);
@@ -284,6 +365,22 @@ public class FlexibleAttachmentFlowScenariosTest {
     public void aPackageWithoutTaskOrderGetsUploadAfterSigning() {
         PackageId packageId = send(null, REQUIRED);
         assertThat(eslClient.getPackage(packageId).getSettings().getAttachmentFlow(), is(AttachmentFlow.UPLOAD_AFTER_SIGNING));
+    }
+
+    // Template
+
+    @Test
+    public void aPackageFromATemplateTakesTheTemplateTaskOrder() {
+        PackageId templateId = eslClient.getTemplateService().createTemplate(
+                newPackage(AttachmentFlow.UPLOAD_BEFORE_SIGNING, new String[]{REQUIRED}, new String[0]));
+        created.add(templateId);
+        assertThat(eslClient.getPackage(templateId).getSettings().getAttachmentFlow(), is(AttachmentFlow.UPLOAD_BEFORE_SIGNING));
+
+        PackageId packageId = eslClient.createPackageFromTemplate(templateId,
+                PackageBuilder.newPackageNamed("FlexibleAttachmentFlowScenariosTest from template").build());
+        created.add(packageId);
+
+        assertThat(eslClient.getPackage(packageId).getSettings().getAttachmentFlow(), is(AttachmentFlow.UPLOAD_BEFORE_SIGNING));
     }
 
     // Account default
