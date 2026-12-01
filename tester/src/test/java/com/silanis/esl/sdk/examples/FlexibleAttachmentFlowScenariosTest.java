@@ -23,6 +23,7 @@ import com.silanis.esl.sdk.service.AuthenticationService;
 import com.silanis.esl.sdk.internal.RequestException;
 import org.apache.commons.io.IOUtils;
 import org.junit.After;
+import org.junit.Assume;
 import org.junit.Before;
 import org.junit.Test;
 
@@ -419,10 +420,13 @@ public class FlexibleAttachmentFlowScenariosTest {
 
     // Registers the callback URL of FAF_CALLBACK_URL for the five events, then runs a review flow that fires each of
     // them: the callback server receives ATTACHMENTS_SUBMITTED, ATTACHMENTS_REVIEW_REQUIRED, ATTACHMENT_REJECTED,
-    // ATTACHMENT_ACCEPTED and ATTACHMENTS_RELEASED.
+    // ATTACHMENT_ACCEPTED and ATTACHMENTS_RELEASED. Skipped when FAF_CALLBACK_URL is not set. Where the notification
+    // service handles callbacks, the account needs the release flags saveCallbackConfigToNotificationService and
+    // newNotificationService off.
     @Test
     public void theFlexibleAttachmentFlowEventsCanBeRegisteredAndFire() {
-        String url = System.getenv().getOrDefault("FAF_CALLBACK_URL", "https://callback.example.com/flexible-attachment-flow");
+        String url = System.getenv("FAF_CALLBACK_URL");
+        Assume.assumeTrue("FAF_CALLBACK_URL is not set", url != null && !url.isEmpty());
         EventNotificationConfig original = eslClient.getEventNotificationService().getEventNotificationConfig();
         try {
             eslClient.getEventNotificationService().register(EventNotificationConfigBuilder.newEventNotificationConfig(url)
