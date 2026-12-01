@@ -16,6 +16,8 @@ public class FlexibleAttachmentFlowReviewErrorsExampleTest {
         example.run();
 
         assertThat(example.errorFinishWithoutFile, is("error.validation.attachments.requiredFilesMissing"));
+        assertThat(example.errorFinishBySender, nullValue());
+        assertThat(example.afterFinishBySender, is(RequirementStatus.INCOMPLETE));
         assertThat(example.errorSenderSetsSubmitted, is("error.validation.cannotChangeAttachmentStatus"));
         assertThat(example.errorOutdatedDecision, is("error.conflict.attachments.outdatedDecision"));
         assertThat(example.afterOutdatedDecision, is(RequirementStatus.REJECTED));

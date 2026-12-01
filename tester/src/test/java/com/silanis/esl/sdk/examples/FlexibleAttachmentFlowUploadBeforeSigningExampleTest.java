@@ -22,6 +22,7 @@ public class FlexibleAttachmentFlowUploadBeforeSigningExampleTest {
         assertThat(example.optionalAfterFinish, is(RequirementStatus.INCOMPLETE));
         assertThat(example.requiredAfterReject, is(RequirementStatus.REJECTED));
         assertThat(example.errorSignAfterReject, is("error.validation.signing.attachmentsIncomplete"));
+        assertThat(example.requiredAfterSenderAccept, is(RequirementStatus.COMPLETE));
         assertThat(example.requiredAfterNewUpload, is(RequirementStatus.COMPLETE));
         assertThat(example.errorSignAfterNewUpload, nullValue());
     }

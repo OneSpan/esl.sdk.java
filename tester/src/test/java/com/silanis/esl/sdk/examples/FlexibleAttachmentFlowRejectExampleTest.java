@@ -20,6 +20,8 @@ public class FlexibleAttachmentFlowRejectExampleTest {
         assertThat(example.rejectReason, is(FlexibleAttachmentFlowRejectExample.REASON));
         assertThat(example.errorFinishBeforeNewFile, is("error.validation.attachments.rejectedNotReplaced"));
         assertThat(example.errorUploadToAccepted, is("error.validation.attachments.lockedAfterSubmission"));
+        assertThat(example.errorDeleteFromAccepted, is("error.validation.attachments.lockedAfterSubmission"));
+        assertThat(example.errorDeleteFromRejected, nullValue());
         assertThat(example.proofAfterNewUpload, is(RequirementStatus.INCOMPLETE));
         assertThat(example.proofAfterSecondFinish, is(RequirementStatus.SUBMITTED));
         assertThat(example.errorSignBeforeRelease, is("error.validation.signing.attachmentsNotReleased"));

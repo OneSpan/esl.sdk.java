@@ -16,7 +16,8 @@ public class FlexibleAttachmentFlowRejectExample extends FlexibleAttachmentFlowS
     public static final String REASON = "Older than 3 months";
 
     public RequirementStatus passportAfterReview, proofAfterReview, proofAfterNewUpload, proofAfterSecondFinish, proofAfterAccept;
-    public String rejectReason, errorFinishBeforeNewFile, errorUploadToAccepted, errorSignBeforeRelease, errorSignAfterRelease;
+    public String rejectReason, errorFinishBeforeNewFile, errorUploadToAccepted, errorDeleteFromAccepted, errorDeleteFromRejected,
+            errorSignBeforeRelease, errorSignAfterRelease;
 
     public static void main(String... args) {
         new FlexibleAttachmentFlowRejectExample().run();
@@ -40,6 +41,9 @@ public class FlexibleAttachmentFlowRejectExample extends FlexibleAttachmentFlowS
         // The signer cannot submit again before uploading a new file, and cannot change the accepted attachment.
         errorFinishBeforeNewFile = errorOf(() -> eslClient.finishAttachmentUploads(packageId, SIGNER_ID));
         errorUploadToAccepted = errorOf(() -> upload(packageId, email1, SIGNER_ID, PASSPORT));
+        errorDeleteFromAccepted = errorOf(() -> deleteFirstFile(PASSPORT));
+        // The signer can remove the file of the rejected attachment.
+        errorDeleteFromRejected = errorOf(() -> deleteFirstFile(PROOF_OF_ADDRESS));
 
         upload(packageId, email1, SIGNER_ID, PROOF_OF_ADDRESS);
         proofAfterNewUpload = status(packageId, email1, PROOF_OF_ADDRESS);
@@ -51,5 +55,10 @@ public class FlexibleAttachmentFlowRejectExample extends FlexibleAttachmentFlowS
         eslClient.getAttachmentRequirementService().acceptAttachment(packageId, readSigner(packageId, email1), PROOF_OF_ADDRESS);
         proofAfterAccept = status(packageId, email1, PROOF_OF_ADDRESS);
         errorSignAfterRelease = errorOf(() -> eslClient.signDocuments(packageId, SIGNER_ID));
+    }
+
+    private void deleteFirstFile(String attachmentName) {
+        com.silanis.esl.sdk.AttachmentRequirement attachment = readSigner(packageId, email1).getAttachmentRequirement(attachmentName);
+        eslClient.deleteAttachmentFile(packageId, attachment.getId(), attachment.getFiles().get(0).getId(), SIGNER_ID);
     }
 }
