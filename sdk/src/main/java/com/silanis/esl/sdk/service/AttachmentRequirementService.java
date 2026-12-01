@@ -213,10 +213,8 @@ public class AttachmentRequirementService extends EslComponent {
      * <p>
      * With the Task Order {@link com.silanis.esl.sdk.AttachmentFlow#APPROVAL_REQUIRED_BEFORE_SIGNING}, it submits the
      * attachment requirements of the signer for the review of the sender: a required requirement that is INCOMPLETE
-     * becomes SUBMITTED, and an optional requirement that is INCOMPLETE or REJECTED becomes COMPLETE. With
-     * {@link com.silanis.esl.sdk.AttachmentFlow#UPLOAD_BEFORE_SIGNING}, a required requirement that is INCOMPLETE and an
-     * optional requirement that is INCOMPLETE or REJECTED become COMPLETE. With
-     * {@link com.silanis.esl.sdk.AttachmentFlow#UPLOAD_AFTER_SIGNING}, it changes no status.
+     * becomes SUBMITTED, and an optional requirement that is INCOMPLETE or REJECTED becomes COMPLETE. With the other
+     * Task Orders, it changes no status.
      *
      * @param packageId       the package ID
      * @param signerSessionId the session ID of the signer
