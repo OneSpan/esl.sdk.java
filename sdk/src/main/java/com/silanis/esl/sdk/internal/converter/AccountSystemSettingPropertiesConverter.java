@@ -42,6 +42,7 @@ public class AccountSystemSettingPropertiesConverter {
         result.safeSetSigningDateDefaultFormat(sdkAccountSystemSettingProperties.getSigningDateDefaultFormat());
         result.safeSetSigningDateAllowSenderChange(sdkAccountSystemSettingProperties.getSigningDateAllowSenderChange());
         result.safeSetSigningDateAllowCustomPattern(sdkAccountSystemSettingProperties.getSigningDateAllowCustomPattern());
+        result.safeSetExpiryWarningDays(sdkAccountSystemSettingProperties.getExpiryWarningDays());
         return result;
     }
 
@@ -64,6 +65,8 @@ public class AccountSystemSettingPropertiesConverter {
         result.setSigningDateDefaultFormat(apiAccountSystemSettingProperties.getSigningDateDefaultFormat());
         result.setSigningDateAllowSenderChange(apiAccountSystemSettingProperties.getSigningDateAllowSenderChange());
         result.setSigningDateAllowCustomPattern(apiAccountSystemSettingProperties.getSigningDateAllowCustomPattern());
+        result.setExpiryWarningDays(apiAccountSystemSettingProperties.getExpiryWarningDays());
+        result.setExpiryWarningDaysDefault(apiAccountSystemSettingProperties.getExpiryWarningDaysDefault());
         return result;
     }
 }
