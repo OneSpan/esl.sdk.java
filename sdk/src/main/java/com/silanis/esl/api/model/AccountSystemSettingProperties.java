@@ -19,6 +19,10 @@ public class AccountSystemSettingProperties extends Model implements java.io.Ser
     public static final String FIELD_SIGNING_DATE_ALLOW_SENDER_CHANGE = "signingDateAllowSenderChange";
     @JsonIgnore
     public static final String FIELD_SIGNING_DATE_ALLOW_CUSTOM_PATTERN = "signingDateAllowCustomPattern";
+    @JsonIgnore
+    public static final String FIELD_EXPIRY_WARNING_DAYS = "expiryWarningDays";
+    @JsonIgnore
+    public static final String FIELD_EXPIRY_WARNING_DAYS_DEFAULT = "expiryWarningDaysDefault";
 
     protected Integer _senderLoginMaxFailedAttempts;
     protected Integer _loginSessionTimeout;
@@ -27,6 +31,8 @@ public class AccountSystemSettingProperties extends Model implements java.io.Ser
     protected String _signingDateDefaultFormat;
     protected Boolean _signingDateAllowSenderChange;
     protected Boolean _signingDateAllowCustomPattern;
+    protected Integer _expiryWarningDays;
+    protected Integer _expiryWarningDaysDefault;
 
 
     //Empty Constructor
@@ -184,6 +190,40 @@ public class AccountSystemSettingProperties extends Model implements java.io.Ser
     @JsonIgnore
     public boolean evalSigningDateAllowCustomPattern(){
         return _signingDateAllowCustomPattern == null ? false : _signingDateAllowCustomPattern.booleanValue();
+    }
+
+    public AccountSystemSettingProperties setExpiryWarningDays( Integer value ){
+        SchemaSanitizer.throwOnNull(FIELD_EXPIRY_WARNING_DAYS, value);
+        this._expiryWarningDays = value;
+        setDirty(FIELD_EXPIRY_WARNING_DAYS);
+        return this;
+    }
+
+    @JsonIgnore
+    public AccountSystemSettingProperties safeSetExpiryWarningDays( Integer value ){
+        if ( value != null ) { this.setExpiryWarningDays( value ); }
+        return this;
+    }
+
+    public Integer getExpiryWarningDays(){
+        return _expiryWarningDays;
+    }
+
+    public AccountSystemSettingProperties setExpiryWarningDaysDefault( Integer value ){
+        SchemaSanitizer.throwOnNull(FIELD_EXPIRY_WARNING_DAYS_DEFAULT, value);
+        this._expiryWarningDaysDefault = value;
+        setDirty(FIELD_EXPIRY_WARNING_DAYS_DEFAULT);
+        return this;
+    }
+
+    @JsonIgnore
+    public AccountSystemSettingProperties safeSetExpiryWarningDaysDefault( Integer value ){
+        if ( value != null ) { this.setExpiryWarningDaysDefault( value ); }
+        return this;
+    }
+
+    public Integer getExpiryWarningDaysDefault(){
+        return _expiryWarningDaysDefault;
     }
 
 }
