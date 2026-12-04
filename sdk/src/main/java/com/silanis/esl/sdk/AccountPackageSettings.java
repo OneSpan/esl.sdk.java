@@ -34,6 +34,7 @@ public class AccountPackageSettings
     private Boolean navigator;
     private Integer maxAttachmentFiles;
     private Integer fontSize;
+    private AttachmentFlow attachmentFlow;
 
     public Boolean getAda() {
         return ada;
@@ -252,5 +253,17 @@ public class AccountPackageSettings
 
     public void setFontSize(Integer fontSize) {
         this.fontSize = fontSize;
+    }
+
+    /**
+     * @return the default Task Order of new packages and templates of the account. It is used only while the
+     * Flexible Attachment Flow is on for the account.
+     */
+    public AttachmentFlow getAttachmentFlow() {
+        return attachmentFlow;
+    }
+
+    public void setAttachmentFlow(AttachmentFlow attachmentFlow) {
+        this.attachmentFlow = attachmentFlow;
     }
 }

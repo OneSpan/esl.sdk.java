@@ -22,6 +22,7 @@ public class AttachmentRequirement implements Serializable {
     private List<AttachmentFile> files = new ArrayList<AttachmentFile>();
     private String attachmentType;
     private Boolean extractionEnabled;
+    private Integer version;
 
     /**
      * <p>The constructor of the AttachmentRequirement class.</p>
@@ -106,5 +107,21 @@ public class AttachmentRequirement implements Serializable {
 
     public void setExtractionEnabled(Boolean extractionEnabled) {
         this.extractionEnabled = extractionEnabled;
+    }
+
+    /**
+     * Changes each time the status or comment of the requirement changes, or a file is uploaded to it or deleted
+     * from it. acceptAttachment, rejectAttachment and updateSigner send it back as it was read: if the requirement
+     * changed since, the server refuses the change of status or comment with 409
+     * {@code error.conflict.attachments.outdatedDecision}. Read the package again and resend.
+     *
+     * @return the version of the requirement, as read from the server
+     */
+    public Integer getVersion() {
+        return version;
+    }
+
+    public void setVersion(Integer version) {
+        this.version = version;
     }
 }

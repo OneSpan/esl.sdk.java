@@ -146,6 +146,7 @@ public class AttachmentRequirementExample extends SDKSample {
         eslClient.uploadAttachment(packageId, signer2Att2.getId(), signer2att2files, SIGNER2_ID);
 
         // Sender rejects Signer1's uploaded attachment
+        signer1 = eslClient.getPackage(packageId).getSigner(email1);
         eslClient.getAttachmentRequirementService().rejectAttachment(packageId, signer1, NAME1, REJECTION_COMMENT);
         retrievedPackageAfterRejection = eslClient.getPackage(packageId);
 
@@ -153,6 +154,7 @@ public class AttachmentRequirementExample extends SDKSample {
         retrievedSigner1Att1RequirementSenderCommentAfterRejection = retrievedPackageAfterRejection.getSigner(email1).getAttachmentRequirement(NAME1).getSenderComment();
 
         // Sender accepts Signer1's uploaded attachment
+        signer1 = eslClient.getPackage(packageId).getSigner(email1);
         eslClient.getAttachmentRequirementService().acceptAttachment(packageId, signer1, NAME1);
         retrievedPackageAfterAccepting = eslClient.getPackage(packageId);
 

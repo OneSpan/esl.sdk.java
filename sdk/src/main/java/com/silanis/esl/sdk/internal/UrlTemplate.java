@@ -160,6 +160,7 @@ public class UrlTemplate {
     public static final String ALL_ATTACHMENTS_FOR_ROLE_PATH = "/packages/{packageId}/attachment/zip/{roleId}";
     public static final String ATTACHMENT_FILE_PATH = "/packages/{packageId}/attachment/{attachmentId}/file/{fileId}";
     public static final String ATTACHMENT_VERIFICATION_RESULTS_PATH = "/packages/{packageId}/attachment/verifications";
+    public static final String ATTACHMENT_UPLOADS_COMPLETED_PATH = "/packages/{packageId}/attachment/uploads/completed";
 
     // Layout Service
     public static final String LAYOUT_PATH = "/layouts";
