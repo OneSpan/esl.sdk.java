@@ -71,6 +71,8 @@ public class CeremonySettings extends ViewSettings
     @JsonIgnore
     public static final String FIELD_MAX_ATTACHMENT_FILES = "maxAttachmentFiles";
     @JsonIgnore
+    public static final String FIELD_ATTACHMENT_FLOW = "attachmentFlow";
+    @JsonIgnore
     public static final String FIELD_SHOW_NSE_OVERVIEW = "showNseOverview";
     @JsonIgnore
     public static final String FIELD_SHOW_NSE_LOGO_IN_IFRAME = "showNseLogoInIframe";
@@ -107,6 +109,7 @@ public class CeremonySettings extends ViewSettings
     protected Boolean _showNseHelp = false;
     protected Boolean _leftMenuExpand = false;
     protected Integer _maxAttachmentFiles = 0;
+    protected String _attachmentFlow = null;
     protected Boolean _showNseOverview = true;
     protected Boolean _showNseLogoInIframe = false;
 
@@ -830,6 +833,24 @@ public class CeremonySettings extends ViewSettings
     public CeremonySettings safeSetMaxAttachmentFiles(Integer value) {
         if (value != null) {
             this.setMaxAttachmentFiles(value);
+        }
+        return this;
+    }
+
+    public String getAttachmentFlow() {
+        return _attachmentFlow;
+    }
+
+    public CeremonySettings setAttachmentFlow(String value) {
+        this._attachmentFlow = value;
+        setDirty(FIELD_ATTACHMENT_FLOW);
+        return this;
+    }
+
+    @JsonIgnore
+    public CeremonySettings safeSetAttachmentFlow(String value) {
+        if (value != null) {
+            this.setAttachmentFlow(value);
         }
         return this;
     }

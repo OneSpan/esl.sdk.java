@@ -63,6 +63,9 @@ public class AccountPackageSettingsConverter {
         result.setNavigator(sdkAccountPackageSettings.getNavigator());
         result.setMaxAttachmentFiles(sdkAccountPackageSettings.getMaxAttachmentFiles());
         result.setFontSize(sdkAccountPackageSettings.getFontSize());
+        if (sdkAccountPackageSettings.getAttachmentFlow() != null) {
+            result.setAttachmentFlow(sdkAccountPackageSettings.getAttachmentFlow().name());
+        }
         return result;
     }
 
@@ -106,6 +109,7 @@ public class AccountPackageSettingsConverter {
         result.setNavigator(apiAccountPackageSettings.getNavigator());
         result.setMaxAttachmentFiles(apiAccountPackageSettings.getMaxAttachmentFiles());
         result.setFontSize(apiAccountPackageSettings.getFontSize());
+        result.setAttachmentFlow(com.silanis.esl.sdk.AttachmentFlow.fromApiValue(apiAccountPackageSettings.getAttachmentFlow()));
 
         return result;
 

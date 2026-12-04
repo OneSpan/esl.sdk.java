@@ -820,6 +820,21 @@ public class EslClient {
         signerVerificationService.deleteSignerVerification(packageId.getId(), roleId);
     }
 
+    /**
+     * The signer tells the server that they finished uploading their attachments. With the Task Order
+     * {@link AttachmentFlow#APPROVAL_REQUIRED_BEFORE_SIGNING}, it submits the attachment requirements of the signer
+     * for the review of the sender. With the other Task Orders, it changes no status.
+     *
+     * @param packageId the package ID
+     * @param signerId  the ID of the signer who finished their uploads
+     */
+    public void finishAttachmentUploads(PackageId packageId, String signerId) {
+        String signerSessionFieldKey = "Finish Attachment uploads on behalf of";
+
+        String signerSessionId = getSignerSessionId(packageId, signerId, signerSessionFieldKey);
+        attachmentRequirementService.finishAttachmentUploads(packageId, signerSessionId);
+    }
+
     public void deleteAttachmentFile(PackageId packageId, String attachmentId, Integer fileId, String signerId) {
         String signerSessionFieldKey = "Delete Attachment file on behalf of";
 

@@ -33,6 +33,8 @@ public class AttachmentRequirement extends Entity
     public static final String FIELD_ATTACHMENT_TYPE = "attachmentType";
     @JsonIgnore
     public static final String FIELD_EXTRACTION_ENABLED = "extractionEnabled";
+    @JsonIgnore
+    public static final String FIELD_VERSION = "version";
 
     // Empty Constructor
     public AttachmentRequirement ( ) {}
@@ -45,6 +47,7 @@ public class AttachmentRequirement extends Entity
     protected List<AttachmentFile> files = new ArrayList<AttachmentFile>();
     protected String _attachmentType = null;
     protected Boolean _extractionEnabled = null;
+    protected Integer _version = null;
     
     // Accessors
         
@@ -222,5 +225,23 @@ public class AttachmentRequirement extends Entity
 
     public List<AttachmentFile> getFiles() {
         return files;
+    }
+
+    public Integer getVersion() {
+        return _version;
+    }
+
+    public AttachmentRequirement setVersion(Integer value) {
+        this._version = value;
+        setDirty(FIELD_VERSION);
+        return this;
+    }
+
+    @JsonIgnore
+    public AttachmentRequirement safeSetVersion(Integer value) {
+        if (value != null) {
+            this.setVersion(value);
+        }
+        return this;
     }
 }

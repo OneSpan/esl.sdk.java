@@ -1,6 +1,7 @@
 package com.silanis.esl.sdk.builder;
 
 import com.silanis.esl.sdk.AccountPackageSettings;
+import com.silanis.esl.sdk.AttachmentFlow;
 
 /**
  * Builder object used to customize the Account Package Settings.
@@ -37,6 +38,7 @@ public class AccountPackageSettingsBuilder {
     private Boolean navigator = null;
     private Integer maxAttachmentFiles = null;
     private Integer fontSize = null;
+    private AttachmentFlow attachmentFlow = null;
 
 
     /**
@@ -695,6 +697,18 @@ public class AccountPackageSettingsBuilder {
         return this;
     }
 
+    /**
+     * Sets the default Task Order of new packages and templates of the account. It is used only while the Flexible
+     * Attachment Flow is on for the account.
+     *
+     * @param attachmentFlow the default Task Order
+     * @return This
+     */
+    public AccountPackageSettingsBuilder withAttachmentFlow(AttachmentFlow attachmentFlow) {
+        this.attachmentFlow = attachmentFlow;
+        return this;
+    }
+
 
     /**
      * Sets fontSize in AccountPackageSettings to 12.
@@ -751,6 +765,7 @@ public class AccountPackageSettingsBuilder {
         result.setNavigator(navigator);
         result.setMaxAttachmentFiles(maxAttachmentFiles);
         result.setFontSize(fontSize);
+        result.setAttachmentFlow(attachmentFlow);
         return result;
     }
 }

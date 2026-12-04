@@ -7,6 +7,7 @@ import com.silanis.esl.api.model.DocumentToolbarOptions;
 import com.silanis.esl.api.model.IntegrationFrameworkWorkflow;
 import com.silanis.esl.api.model.Link;
 import com.silanis.esl.api.model.PackageSettings;
+import com.silanis.esl.sdk.AttachmentFlow;
 import com.silanis.esl.sdk.DocumentPackageSettings;
 
 import java.util.ArrayList;
@@ -72,6 +73,9 @@ public class DocumentPackageSettingsConverter {
         ceremonySettings.safeSetShowNseHelp(sdkPackageSettings.getShowNseHelp());
         ceremonySettings.safeSetLeftMenuExpand(sdkPackageSettings.getExpandLeftMenu());
         ceremonySettings.safeSetMaxAttachmentFiles(sdkPackageSettings.getMaxAttachmentFiles());
+        if (sdkPackageSettings.getAttachmentFlow() != null) {
+            ceremonySettings.setAttachmentFlow(sdkPackageSettings.getAttachmentFlow().name());
+        }
         ceremonySettings.safeSetShowNseOverview(sdkPackageSettings.getShowNseOverview());
         ceremonySettings.safeSetShowNseLogoInIframe(sdkPackageSettings.getShowNseLogoInIframe());
 
@@ -218,6 +222,8 @@ public class DocumentPackageSettingsConverter {
 
         if (apiPackageSettings.getCeremony().getMaxAttachmentFiles() != null)
             result.setMaxAttachmentFiles(apiPackageSettings.getCeremony().getMaxAttachmentFiles());
+
+        result.setAttachmentFlow(AttachmentFlow.fromApiValue(apiPackageSettings.getCeremony().getAttachmentFlow()));
 
         if (apiPackageSettings.getCeremony().getShowNseOverview() != null)
             result.setShowNseOverview(apiPackageSettings.getCeremony().getShowNseOverview());
