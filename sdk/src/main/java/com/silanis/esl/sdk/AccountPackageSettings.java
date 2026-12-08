@@ -28,6 +28,7 @@ public class AccountPackageSettings
     private Boolean optionalNavigation;
     private Boolean showNseHelp;
     private Boolean showNseLogoInIframe;
+    private Boolean allowSpecifierDownload;
     private Boolean showNseOverview;
     private Boolean title;
     private Boolean progressBar;
@@ -210,6 +211,22 @@ public class AccountPackageSettings
 
     public void setShowNseLogoInIframe(Boolean showNseLogoInIframe) {
         this.showNseLogoInIframe = showNseLogoInIframe;
+    }
+
+    public Boolean getAllowSpecifierDownload() {
+        return allowSpecifierDownload;
+    }
+
+    /**
+     * Shows or hides the download controls on the Specify Recipients page, for the transactions of the
+     * account that do not set their own value. It is not an access control: it does not grant or remove
+     * access to the documents.
+     *
+     * @param allowSpecifierDownload true to show the download controls, false to hide them, null to keep the
+     *                               value of the server (disabled when the account does not set it)
+     */
+    public void setAllowSpecifierDownload(Boolean allowSpecifierDownload) {
+        this.allowSpecifierDownload = allowSpecifierDownload;
     }
 
     public Boolean getShowNseOverview() {
