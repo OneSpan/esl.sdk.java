@@ -78,6 +78,7 @@ public class DocumentPackageSettingsExample extends SDKSample {
                                 )
                                 .withShowNseOverview()
                                 .withShowNseLogoInIframe()
+                                .withAllowSpecifierDownload()
                 )
                 .withSigner(newSignerWithEmail(email1)
                         .withFirstName("John")

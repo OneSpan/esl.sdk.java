@@ -65,5 +65,6 @@ public class DocumentPackageSettingsExampleTest {
         assertThat("Max attachment files was not set correctly", DocumentPackageSettingsExample.MAX_ATTACHMENT_FILES, is(documentPackageSettings.getMaxAttachmentFiles()));
         assertTrue("Show NSE Overview was not set correctly.", documentPackageSettings.getShowNseOverview());
         assertTrue("Show NSE Logo in iFrame was not set correctly.", documentPackageSettings.getShowNseLogoInIframe());
+        assertTrue("Allow specifier download was not set correctly.", documentPackageSettings.getAllowSpecifierDownload());
     }
 }
