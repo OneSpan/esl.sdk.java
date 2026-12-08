@@ -125,6 +125,7 @@ public class DocumentPackageSettingsConverterTest implements ConverterTest {
         assertThat("Max attachment files was not correctly set", sdkPackageSettings1.getMaxAttachmentFiles(), is(apiPackageSettings1.getCeremony().getMaxAttachmentFiles()));
         assertThat("Show NSE Overview was not correctly set", sdkPackageSettings1.getShowNseOverview(), is(apiPackageSettings1.getCeremony().getShowNseOverview()));
         assertThat("Show NSE Logo in iFrame was not correctly set", sdkPackageSettings1.getShowNseLogoInIframe(), is(apiPackageSettings1.getCeremony().getShowNseLogoInIframe()));
+        assertThat("Allow specifier download was not correctly set", sdkPackageSettings1.getAllowSpecifierDownload(), is(apiPackageSettings1.getCeremony().getAllowSpecifierDownload()));
         assertThat("IfWorkflow name was not correctly set", sdkPackageSettings1.getIntegrationFrameworkWorkflows().get(0).getName(), is(apiPackageSettings1.getIntegrationFrameworkWorkflows().get(0).getName()));
         assertThat("IfWorkflow connector was not correctly set", sdkPackageSettings1.getIntegrationFrameworkWorkflows().get(0).getConnector().getValue(), is(apiPackageSettings1.getIntegrationFrameworkWorkflows().get(0).getConnector().getValue()));
     }
@@ -170,8 +171,44 @@ public class DocumentPackageSettingsConverterTest implements ConverterTest {
         assertThat("Max attachment files was not correctly set", apiPackageSettings1.getCeremony().getMaxAttachmentFiles(), is(sdkPackageSettings1.getMaxAttachmentFiles()));
         assertThat("Show NSE Overview was not correctly set", apiPackageSettings1.getCeremony().getShowNseOverview(), is(sdkPackageSettings1.getShowNseOverview()));
         assertThat("Show NSE Logo in iFrame was not correctly set", apiPackageSettings1.getCeremony().getShowNseLogoInIframe(), is(sdkPackageSettings1.getShowNseLogoInIframe()));
+        assertThat("Allow specifier download was not correctly set", apiPackageSettings1.getCeremony().getAllowSpecifierDownload(), is(sdkPackageSettings1.getAllowSpecifierDownload()));
         assertThat("IfWorkflow name was not correctly set", apiPackageSettings1.getIntegrationFrameworkWorkflows().get(0).getName(), is(sdkPackageSettings1.getIntegrationFrameworkWorkflows().get(0).getName()));
         assertThat("IfWorkflow connector was not correctly set", apiPackageSettings1.getIntegrationFrameworkWorkflows().get(0).getConnector().getValue(), is(sdkPackageSettings1.getIntegrationFrameworkWorkflows().get(0).getConnector().getValue()));
+    }
+
+    @Test
+    public void convertSDKToAPIWithoutAllowSpecifierDownloadKeepsTheDefault() {
+        apiPackageSettings1 = new DocumentPackageSettingsConverter(newDocumentPackageSettings().build()).toAPIPackageSettings();
+        assertThat("Allow specifier download was not false by default", apiPackageSettings1.getCeremony().getAllowSpecifierDownload(), is(false));
+        assertThat("Allow specifier download was sent although it was not set",
+                apiPackageSettings1.getCeremony().isDirty(CeremonySettings.FIELD_ALLOW_SPECIFIER_DOWNLOAD), is(false));
+    }
+
+    @Test
+    public void convertSDKToAPIWithAllowSpecifierDownload() {
+        apiPackageSettings1 = new DocumentPackageSettingsConverter(newDocumentPackageSettings().withAllowSpecifierDownload().build()).toAPIPackageSettings();
+        assertThat("Allow specifier download was not correctly set", apiPackageSettings1.getCeremony().getAllowSpecifierDownload(), is(true));
+    }
+
+    @Test
+    public void convertSDKToAPIWithoutAllowSpecifierDownload() {
+        apiPackageSettings1 = new DocumentPackageSettingsConverter(newDocumentPackageSettings().withoutAllowSpecifierDownload().build()).toAPIPackageSettings();
+        assertThat("Allow specifier download was not correctly set", apiPackageSettings1.getCeremony().getAllowSpecifierDownload(), is(false));
+        assertThat("Allow specifier download was not sent although it was set",
+                apiPackageSettings1.getCeremony().isDirty(CeremonySettings.FIELD_ALLOW_SPECIFIER_DOWNLOAD), is(true));
+    }
+
+    @Test
+    public void convertAPIToSDKAllowSpecifierDownload() {
+        apiPackageSettings1 = createTypicalAPIPackageSettings();
+
+        apiPackageSettings1.getCeremony().setAllowSpecifierDownload(true);
+        assertThat("Allow specifier download was not correctly set",
+                new DocumentPackageSettingsConverter(apiPackageSettings1).toSDKPackageSettings().getAllowSpecifierDownload(), is(true));
+
+        apiPackageSettings1.getCeremony().setAllowSpecifierDownload(false);
+        assertThat("Allow specifier download was not correctly set",
+                new DocumentPackageSettingsConverter(apiPackageSettings1).toSDKPackageSettings().getAllowSpecifierDownload(), is(false));
     }
 
     /**
@@ -218,6 +255,7 @@ public class DocumentPackageSettingsConverterTest implements ConverterTest {
                 )
                 .withShowNseOverview()
                 .withShowNseLogoInIframe()
+                .withAllowSpecifierDownload()
                 .withIfWorkflow(newIntegrationFrameworkWorkflow()
                         .withName("SFTP")
                         .withConnector(com.silanis.esl.sdk.Connector.SFTP)
@@ -274,6 +312,7 @@ public class DocumentPackageSettingsConverterTest implements ConverterTest {
         apiCeremonySettings.setShowNseHelp(true);
         apiCeremonySettings.setShowNseOverview(false);
         apiCeremonySettings.setShowNseLogoInIframe(true);
+        apiCeremonySettings.setAllowSpecifierDownload(true);
 
         apiCeremonySettings.setMaxAttachmentFiles(2);
 

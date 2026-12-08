@@ -154,4 +154,22 @@ public class DocumentPackageSettingsBuilderTest {
         assertThat(NULL_ERROR_MSG, documentPackageSettings, notNullValue());
         assertTrue("Show NSE Logo in iFrame was not be enabled..", documentPackageSettings.getShowNseLogoInIframe());
     }
+
+    @Test
+    public void allowSpecifierDownloadIsUnsetByDefault() {
+        DocumentPackageSettings documentPackageSettings = newDocumentPackageSettings().build();
+        assertThat("Allow specifier download was set without a call.", documentPackageSettings.getAllowSpecifierDownload(), nullValue());
+    }
+
+    @Test
+    public void withAllowSpecifierDownload() {
+        DocumentPackageSettings documentPackageSettings = newDocumentPackageSettings().withAllowSpecifierDownload().build();
+        assertThat("Allow specifier download was not enabled.", documentPackageSettings.getAllowSpecifierDownload(), is(true));
+    }
+
+    @Test
+    public void withoutAllowSpecifierDownload() {
+        DocumentPackageSettings documentPackageSettings = newDocumentPackageSettings().withoutAllowSpecifierDownload().build();
+        assertThat("Allow specifier download was not disabled.", documentPackageSettings.getAllowSpecifierDownload(), is(false));
+    }
 }

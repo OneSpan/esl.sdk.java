@@ -45,6 +45,7 @@ public class DocumentPackageSettingsBuilder {
     private AttachmentFlow attachmentFlow = null;
     private Boolean showNseOverview = null;
     private Boolean showNseLogoInIframe = null;
+    private Boolean allowSpecifierDownload = null;
 
     private String linkText = null;
     private String linkTooltip = null;
@@ -585,6 +586,32 @@ public class DocumentPackageSettingsBuilder {
         this.showNseLogoInIframe = false;
         return this;
     }
+
+    /**
+     * Show the download controls on the Specify Recipients page.
+     * <p>
+     * The download controls let the specifier download the documents of the transaction.
+     * This setting is not an access control: it does not grant or remove access to the documents.
+     * <p>
+     * DEFAULT: the account default (disabled when the account does not set it)
+     *
+     * @return This
+     */
+    public DocumentPackageSettingsBuilder withAllowSpecifierDownload() {
+        this.allowSpecifierDownload = true;
+        return this;
+    }
+
+    /**
+     * Hide the download controls on the Specify Recipients page.
+     *
+     * @see #withAllowSpecifierDownload()
+     * @return This
+     */
+    public DocumentPackageSettingsBuilder withoutAllowSpecifierDownload() {
+        this.allowSpecifierDownload = false;
+        return this;
+    }
     /**
      * Builds the actual Field with the values specified.
      *
@@ -627,6 +654,7 @@ public class DocumentPackageSettingsBuilder {
         result.setExpandLeftMenu(expandLeftMenu);
         result.setShowNseOverview(showNseOverview);
         result.setShowNseLogoInIframe(showNseLogoInIframe);
+        result.setAllowSpecifierDownload(allowSpecifierDownload);
         result.getIntegrationFrameworkWorkflows().addAll(integrationFrameworkWorkflows);
 
         return result;
