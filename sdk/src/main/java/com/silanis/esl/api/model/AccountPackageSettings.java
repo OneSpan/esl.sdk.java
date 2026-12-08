@@ -54,6 +54,8 @@ public class AccountPackageSettings extends Model
     @JsonIgnore
     public static final String FIELD_SHOWNSELOGOINIFRAME = "showNseLogoInIframe";
     @JsonIgnore
+    public static final String FIELD_ALLOWSPECIFIERDOWNLOAD = "allowSpecifierDownload";
+    @JsonIgnore
     public static final String FIELD_SHOWNSEOVERVIEW = "showNseOverview";
     @JsonIgnore
     public static final String FIELD_TITLE = "title";
@@ -90,6 +92,8 @@ public class AccountPackageSettings extends Model
     protected Boolean _optionalNavigation = false;
     protected Boolean _showNseHelp = false;
     protected Boolean _showNseLogoInIframe = false;
+    // No default: when the account does not set it, the server applies its own default (off).
+    protected Boolean _allowSpecifierDownload = null;
     protected Boolean _showNseOverview = false;
     protected Boolean _title = false;
     protected Boolean _progressBar = false;
@@ -517,6 +521,28 @@ public class AccountPackageSettings extends Model
     @JsonIgnore
     public boolean evalShowNseLogoInIframe(){
         return _showNseLogoInIframe == null ? true : _showNseLogoInIframe.booleanValue();
+    }
+
+    /**
+     * Shows or hides the download controls on the Specify Recipients page. It is not an access control.
+     */
+    public AccountPackageSettings setAllowSpecifierDownload(Boolean value ){
+        SchemaSanitizer.throwOnNull(FIELD_ALLOWSPECIFIERDOWNLOAD, value);
+        this._allowSpecifierDownload = value;
+        setDirty(FIELD_ALLOWSPECIFIERDOWNLOAD);
+        return this;
+    }
+    @JsonIgnore
+    public AccountPackageSettings safeSetAllowSpecifierDownload(Boolean value ){
+        if ( value != null ) { this.setAllowSpecifierDownload( value ); }
+        return this;
+    }
+    public Boolean getAllowSpecifierDownload(){
+        return _allowSpecifierDownload;
+    }
+    @JsonIgnore
+    public boolean evalAllowSpecifierDownload(){
+        return _allowSpecifierDownload != null && _allowSpecifierDownload.booleanValue();
     }
 
     public AccountPackageSettings setShowNseOverview(Boolean value ){
