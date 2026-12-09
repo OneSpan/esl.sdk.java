@@ -153,5 +153,9 @@ public class DocumentPackageSettingsBuilderTest {
         documentPackageSettings = newDocumentPackageSettings().withShowNseLogoInIframe().build();
         assertThat(NULL_ERROR_MSG, documentPackageSettings, notNullValue());
         assertTrue("Show NSE Logo in iFrame was not be enabled..", documentPackageSettings.getShowNseLogoInIframe());
+
+        documentPackageSettings = newDocumentPackageSettings().withRemoteOnlineNotarization().build();
+        assertThat(NULL_ERROR_MSG, documentPackageSettings, notNullValue());
+        assertTrue("Remote online notarization was not enabled.", documentPackageSettings.getRemoteOnlineNotarization());
     }
 }

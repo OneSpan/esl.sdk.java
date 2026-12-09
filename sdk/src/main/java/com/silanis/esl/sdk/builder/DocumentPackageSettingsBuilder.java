@@ -45,6 +45,7 @@ public class DocumentPackageSettingsBuilder {
     private AttachmentFlow attachmentFlow = null;
     private Boolean showNseOverview = null;
     private Boolean showNseLogoInIframe = null;
+    private Boolean remoteOnlineNotarization = null;
 
     private String linkText = null;
     private String linkTooltip = null;
@@ -585,6 +586,28 @@ public class DocumentPackageSettingsBuilder {
         this.showNseLogoInIframe = false;
         return this;
     }
+
+    /**
+     * Makes a notarized package a Remote Online Notarization (RON).
+     *
+     * @return This
+     */
+
+    public DocumentPackageSettingsBuilder withRemoteOnlineNotarization() {
+        this.remoteOnlineNotarization = true;
+        return this;
+    }
+
+    /**
+     * The package is not a Remote Online Notarization (RON).
+     *
+     * @return This
+     */
+
+    public DocumentPackageSettingsBuilder withoutRemoteOnlineNotarization() {
+        this.remoteOnlineNotarization = false;
+        return this;
+    }
     /**
      * Builds the actual Field with the values specified.
      *
@@ -627,6 +650,7 @@ public class DocumentPackageSettingsBuilder {
         result.setExpandLeftMenu(expandLeftMenu);
         result.setShowNseOverview(showNseOverview);
         result.setShowNseLogoInIframe(showNseLogoInIframe);
+        result.setRemoteOnlineNotarization(remoteOnlineNotarization);
         result.getIntegrationFrameworkWorkflows().addAll(integrationFrameworkWorkflows);
 
         return result;

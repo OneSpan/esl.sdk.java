@@ -27,6 +27,7 @@ public class DocumentPackage implements Serializable {
     private Date createdDate;
     private String packageMessage;
     private Boolean notarized;
+    private String notaryRoleId;
     private Boolean trashed;
     private PackageId id;
     private PackageStatus status;
@@ -376,6 +377,14 @@ public class DocumentPackage implements Serializable {
 
     public void setNotarized(Boolean notarized) {
         this.notarized = notarized;
+    }
+
+    public String getNotaryRoleId() {
+        return notaryRoleId;
+    }
+
+    public void setNotaryRoleId(String notaryRoleId) {
+        this.notaryRoleId = notaryRoleId;
     }
 
     public Boolean getTrashed() {
