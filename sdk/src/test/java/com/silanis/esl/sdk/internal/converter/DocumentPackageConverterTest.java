@@ -124,6 +124,8 @@ public class DocumentPackageConverterTest implements ConverterTest {
         assertThat("Sender email address was not correctly set", apiPackage1.getSender().getEmail(), is(sdkDocumentPackage1.getSenderInfo().getEmail()));
         assertThat("Creation date was not correctly set", apiPackage1.getCreated(), is(sdkDocumentPackage1.getCreatedDate()));
         assertThat("Timezone ID was not correctly set", apiPackage1.getTimezoneId(), is(sdkDocumentPackage1.getTimezoneId()));
+        assertThat("Notarized was not correctly set", apiPackage1.getNotarized(), is(sdkDocumentPackage1.getNotarized()));
+        assertThat("Notary role ID was not correctly set", apiPackage1.getNotaryRoleId(), is(sdkDocumentPackage1.getNotaryRoleId()));
     }
 
     @Override
@@ -143,6 +145,24 @@ public class DocumentPackageConverterTest implements ConverterTest {
         assertThat("Name was not correctly set", apiPackage1.getName(), is(sdkDocumentPackage1.getName()));
         assertThat("Status was not correctly set", apiPackage1.getStatus(), is(sdkDocumentPackage1.getStatus().getApiValue()));
         assertThat("Timezone ID was not correctly set", apiPackage1.getTimezoneId(), is(sdkDocumentPackage1.getTimezoneId()));
+        assertThat("Notarized was not correctly set", apiPackage1.getNotarized(), is(sdkDocumentPackage1.getNotarized()));
+        assertThat("Notary role ID was not correctly set", apiPackage1.getNotaryRoleId(), is(sdkDocumentPackage1.getNotaryRoleId()));
+    }
+
+    /**
+     * The API gives an empty notary role id to a package with no notary. The SDK package then has none, so that
+     * sending the package back does not send a notary role id.
+     */
+    @Test
+    public void convertAPIPackageWithNoNotaryToSDKLeavesTheNotaryRoleIdNull() {
+        apiPackage1 = createTypicalAPIDocumentPackage();
+        apiPackage1.setNotaryRoleId("");
+
+        sdkDocumentPackage1 = new DocumentPackageConverter(apiPackage1).toSDKPackage();
+
+        assertThat("Notary role ID of a package with no notary", sdkDocumentPackage1.getNotaryRoleId(), nullValue());
+        assertThat("A package with no notary role sends none",
+                   new DocumentPackageConverter(sdkDocumentPackage1).toAPIPackage().isDirty("notaryRoleId"), is(false));
     }
 
     /**
@@ -365,6 +385,8 @@ public class DocumentPackageConverterTest implements ConverterTest {
                 .withEmailMessage("typical email message")
                 .withLanguage(Locale.ENGLISH)
                 .withTimezoneId("Canada/Mountain")
+                .withNotarized(true)
+                .withNotaryRoleId("notaryRoleId")
                 .build();
         return sdkDocumentPackage;
     }
@@ -387,6 +409,8 @@ public class DocumentPackageConverterTest implements ConverterTest {
         apiDocumentPackage.setStatus(PackageStatus.DRAFT.getApiValue());
         apiDocumentPackage.setCreated(new Date());
         apiDocumentPackage.setTimezoneId("Canada/Mountain");
+        apiDocumentPackage.setNotarized(true);
+        apiDocumentPackage.setNotaryRoleId("notaryRoleId");
 
         Message apiMessage = new Message();
         apiMessage.setContent("opt-out reason");

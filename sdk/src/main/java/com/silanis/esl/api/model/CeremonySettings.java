@@ -76,6 +76,8 @@ public class CeremonySettings extends ViewSettings
     public static final String FIELD_SHOW_NSE_OVERVIEW = "showNseOverview";
     @JsonIgnore
     public static final String FIELD_SHOW_NSE_LOGO_IN_IFRAME = "showNseLogoInIframe";
+    @JsonIgnore
+    public static final String FIELD_REMOTE_ONLINE_NOTARIZATION = "remoteOnlineNotarization";
 
     // Empty Constructor
     public CeremonySettings() {
@@ -112,6 +114,7 @@ public class CeremonySettings extends ViewSettings
     protected String _attachmentFlow = null;
     protected Boolean _showNseOverview = true;
     protected Boolean _showNseLogoInIframe = false;
+    protected Boolean _remoteOnlineNotarization = false;
 
     // Accessors
 
@@ -897,5 +900,26 @@ public class CeremonySettings extends ViewSettings
     @JsonIgnore
     public boolean evalShowNseLogoInIframe(){
         return _showNseLogoInIframe != null && _showNseLogoInIframe;
+    }
+
+    public Boolean getRemoteOnlineNotarization() {
+        return _remoteOnlineNotarization;
+    }
+
+    public CeremonySettings setRemoteOnlineNotarization(Boolean value) {
+        this._remoteOnlineNotarization = value;
+        setDirty(FIELD_REMOTE_ONLINE_NOTARIZATION);
+        return this;
+    }
+
+    @JsonIgnore
+    public CeremonySettings safeSetRemoteOnlineNotarization( Boolean value ){
+        if ( value != null ) { this.setRemoteOnlineNotarization( value ); }
+        return this;
+    }
+
+    @JsonIgnore
+    public boolean evalRemoteOnlineNotarization(){
+        return _remoteOnlineNotarization != null && _remoteOnlineNotarization;
     }
 }

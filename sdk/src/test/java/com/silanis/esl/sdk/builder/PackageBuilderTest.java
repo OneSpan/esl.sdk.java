@@ -35,12 +35,16 @@ public class PackageBuilderTest {
                         .withAttribute( "name", "first name" )
                         .build() )
                 .withTimezoneId( "Canada/Mountain" )
+                .withNotarized( true )
+                .withNotaryRoleId( "notary" )
                 .build();
 
         assertThat( documentPackage.getName(), is( equalTo( "testing package" ) ) );
         assertThat( documentPackage.getSigner( "john.doe@acme.com" ), is( notNullValue() ) );
         assertThat( documentPackage.getDocument( "first doc" ), is( notNullValue() ) );
         assertThat( documentPackage.getTimezoneId(), is( equalTo("Canada/Mountain" ) ) );
+        assertThat( documentPackage.getNotarized(), is( true ) );
+        assertThat( documentPackage.getNotaryRoleId(), is( equalTo( "notary" ) ) );
     }
 
     @Test
