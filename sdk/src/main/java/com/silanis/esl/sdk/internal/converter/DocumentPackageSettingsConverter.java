@@ -78,6 +78,7 @@ public class DocumentPackageSettingsConverter {
         }
         ceremonySettings.safeSetShowNseOverview(sdkPackageSettings.getShowNseOverview());
         ceremonySettings.safeSetShowNseLogoInIframe(sdkPackageSettings.getShowNseLogoInIframe());
+        ceremonySettings.safeSetRemoteOnlineNotarization(sdkPackageSettings.getRemoteOnlineNotarization());
 
         if (sdkPackageSettings.getEnableFirstAffidavit() != null) {
             ceremonySettings.safeSetDisableFirstInPersonAffidavit(!sdkPackageSettings.getEnableFirstAffidavit());
@@ -230,6 +231,9 @@ public class DocumentPackageSettingsConverter {
 
         if (apiPackageSettings.getCeremony().getShowNseLogoInIframe() != null)
             result.setShowNseLogoInIframe(apiPackageSettings.getCeremony().getShowNseLogoInIframe());
+
+        if (apiPackageSettings.getCeremony().getRemoteOnlineNotarization() != null)
+            result.setRemoteOnlineNotarization(apiPackageSettings.getCeremony().getRemoteOnlineNotarization());
 
         List<com.silanis.esl.sdk.IntegrationFrameworkWorkflow> integrationFrameworkWorkflowsSDK = new ArrayList<>();
         for (IntegrationFrameworkWorkflow apiIfWorkflow : apiPackageSettings.getIntegrationFrameworkWorkflows()) {

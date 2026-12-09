@@ -125,6 +125,7 @@ public class DocumentPackageSettingsConverterTest implements ConverterTest {
         assertThat("Max attachment files was not correctly set", sdkPackageSettings1.getMaxAttachmentFiles(), is(apiPackageSettings1.getCeremony().getMaxAttachmentFiles()));
         assertThat("Show NSE Overview was not correctly set", sdkPackageSettings1.getShowNseOverview(), is(apiPackageSettings1.getCeremony().getShowNseOverview()));
         assertThat("Show NSE Logo in iFrame was not correctly set", sdkPackageSettings1.getShowNseLogoInIframe(), is(apiPackageSettings1.getCeremony().getShowNseLogoInIframe()));
+        assertThat("Remote online notarization was not correctly set", sdkPackageSettings1.getRemoteOnlineNotarization(), is(apiPackageSettings1.getCeremony().getRemoteOnlineNotarization()));
         assertThat("IfWorkflow name was not correctly set", sdkPackageSettings1.getIntegrationFrameworkWorkflows().get(0).getName(), is(apiPackageSettings1.getIntegrationFrameworkWorkflows().get(0).getName()));
         assertThat("IfWorkflow connector was not correctly set", sdkPackageSettings1.getIntegrationFrameworkWorkflows().get(0).getConnector().getValue(), is(apiPackageSettings1.getIntegrationFrameworkWorkflows().get(0).getConnector().getValue()));
     }
@@ -170,6 +171,7 @@ public class DocumentPackageSettingsConverterTest implements ConverterTest {
         assertThat("Max attachment files was not correctly set", apiPackageSettings1.getCeremony().getMaxAttachmentFiles(), is(sdkPackageSettings1.getMaxAttachmentFiles()));
         assertThat("Show NSE Overview was not correctly set", apiPackageSettings1.getCeremony().getShowNseOverview(), is(sdkPackageSettings1.getShowNseOverview()));
         assertThat("Show NSE Logo in iFrame was not correctly set", apiPackageSettings1.getCeremony().getShowNseLogoInIframe(), is(sdkPackageSettings1.getShowNseLogoInIframe()));
+        assertThat("Remote online notarization was not correctly set", apiPackageSettings1.getCeremony().getRemoteOnlineNotarization(), is(sdkPackageSettings1.getRemoteOnlineNotarization()));
         assertThat("IfWorkflow name was not correctly set", apiPackageSettings1.getIntegrationFrameworkWorkflows().get(0).getName(), is(sdkPackageSettings1.getIntegrationFrameworkWorkflows().get(0).getName()));
         assertThat("IfWorkflow connector was not correctly set", apiPackageSettings1.getIntegrationFrameworkWorkflows().get(0).getConnector().getValue(), is(sdkPackageSettings1.getIntegrationFrameworkWorkflows().get(0).getConnector().getValue()));
     }
@@ -218,6 +220,7 @@ public class DocumentPackageSettingsConverterTest implements ConverterTest {
                 )
                 .withShowNseOverview()
                 .withShowNseLogoInIframe()
+                .withRemoteOnlineNotarization()
                 .withIfWorkflow(newIntegrationFrameworkWorkflow()
                         .withName("SFTP")
                         .withConnector(com.silanis.esl.sdk.Connector.SFTP)
@@ -274,6 +277,7 @@ public class DocumentPackageSettingsConverterTest implements ConverterTest {
         apiCeremonySettings.setShowNseHelp(true);
         apiCeremonySettings.setShowNseOverview(false);
         apiCeremonySettings.setShowNseLogoInIframe(true);
+        apiCeremonySettings.setRemoteOnlineNotarization(true);
 
         apiCeremonySettings.setMaxAttachmentFiles(2);
 
