@@ -46,6 +46,7 @@ public class DocumentPackageSettingsBuilder {
     private Boolean showNseOverview = null;
     private Boolean showNseLogoInIframe = null;
     private Boolean remoteOnlineNotarization = null;
+    private Boolean showSpecifierDownload = null;
 
     private String linkText = null;
     private String linkTooltip = null;
@@ -599,6 +600,21 @@ public class DocumentPackageSettingsBuilder {
     }
 
     /**
+     * Show the download controls on the Specify Recipients page.
+     * <p>
+     * The download controls let the specifier download the documents of the transaction.
+     * This setting is not an access control: it does not grant or remove access to the documents.
+     * <p>
+     * DEFAULT: the account default (disabled when the account does not set it)
+     *
+     * @return This
+     */
+    public DocumentPackageSettingsBuilder withShowSpecifierDownload() {
+        this.showSpecifierDownload = true;
+        return this;
+    }
+
+    /**
      * The package is not a Remote Online Notarization (RON).
      *
      * @return This
@@ -606,6 +622,17 @@ public class DocumentPackageSettingsBuilder {
 
     public DocumentPackageSettingsBuilder withoutRemoteOnlineNotarization() {
         this.remoteOnlineNotarization = false;
+        return this;
+    }
+
+    /**
+     * Hide the download controls on the Specify Recipients page.
+     *
+     * @see #withShowSpecifierDownload()
+     * @return This
+     */
+    public DocumentPackageSettingsBuilder withoutShowSpecifierDownload() {
+        this.showSpecifierDownload = false;
         return this;
     }
     /**
@@ -651,6 +678,7 @@ public class DocumentPackageSettingsBuilder {
         result.setShowNseOverview(showNseOverview);
         result.setShowNseLogoInIframe(showNseLogoInIframe);
         result.setRemoteOnlineNotarization(remoteOnlineNotarization);
+        result.setShowSpecifierDownload(showSpecifierDownload);
         result.getIntegrationFrameworkWorkflows().addAll(integrationFrameworkWorkflows);
 
         return result;

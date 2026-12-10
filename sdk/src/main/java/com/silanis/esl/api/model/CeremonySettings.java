@@ -78,6 +78,8 @@ public class CeremonySettings extends ViewSettings
     public static final String FIELD_SHOW_NSE_LOGO_IN_IFRAME = "showNseLogoInIframe";
     @JsonIgnore
     public static final String FIELD_REMOTE_ONLINE_NOTARIZATION = "remoteOnlineNotarization";
+    @JsonIgnore
+    public static final String FIELD_SHOW_SPECIFIER_DOWNLOAD = "showSpecifierDownload";
 
     // Empty Constructor
     public CeremonySettings() {
@@ -115,6 +117,7 @@ public class CeremonySettings extends ViewSettings
     protected Boolean _showNseOverview = true;
     protected Boolean _showNseLogoInIframe = false;
     protected Boolean _remoteOnlineNotarization = false;
+    protected Boolean _showSpecifierDownload = false;
 
     // Accessors
 
@@ -921,5 +924,30 @@ public class CeremonySettings extends ViewSettings
     @JsonIgnore
     public boolean evalRemoteOnlineNotarization(){
         return _remoteOnlineNotarization != null && _remoteOnlineNotarization;
+    }
+
+    public Boolean getShowSpecifierDownload() {
+        return _showSpecifierDownload;
+    }
+
+    /**
+     * Shows or hides the download controls on the Specify Recipients page. It is not an access control.
+     */
+    public CeremonySettings setShowSpecifierDownload(Boolean value) {
+        SchemaSanitizer.throwOnNull(FIELD_SHOW_SPECIFIER_DOWNLOAD, value);
+        this._showSpecifierDownload = value;
+        setDirty(FIELD_SHOW_SPECIFIER_DOWNLOAD);
+        return this;
+    }
+
+    @JsonIgnore
+    public CeremonySettings safeSetShowSpecifierDownload( Boolean value ){
+        if ( value != null ) { this.setShowSpecifierDownload( value ); }
+        return this;
+    }
+
+    @JsonIgnore
+    public boolean evalShowSpecifierDownload(){
+        return _showSpecifierDownload != null && _showSpecifierDownload;
     }
 }

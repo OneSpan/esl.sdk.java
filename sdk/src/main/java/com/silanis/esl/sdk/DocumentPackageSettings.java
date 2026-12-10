@@ -39,6 +39,7 @@ public class DocumentPackageSettings {
     private Boolean showNseOverview = null;
     private Boolean showNseLogoInIframe = null;
     private Boolean remoteOnlineNotarization = null;
+    private Boolean showSpecifierDownload = null;
 
     private CeremonyLayoutSettings ceremonyLayoutSettings = null;
     private List<IntegrationFrameworkWorkflow> integrationFrameworkWorkflows = new ArrayList<>();
@@ -307,5 +308,17 @@ public class DocumentPackageSettings {
 
     public void setRemoteOnlineNotarization(Boolean enable) {
         this.remoteOnlineNotarization = enable;
+    }
+
+    public Boolean getShowSpecifierDownload() { return showSpecifierDownload; }
+
+    /**
+     * Shows or hides the download controls on the Specify Recipients page.
+     * It is not an access control: it does not grant or remove access to the documents.
+     *
+     * @param allow true to show the download controls, false to hide them, null to keep the account default
+     */
+    public void setShowSpecifierDownload(Boolean allow) {
+        this.showSpecifierDownload = allow;
     }
 }

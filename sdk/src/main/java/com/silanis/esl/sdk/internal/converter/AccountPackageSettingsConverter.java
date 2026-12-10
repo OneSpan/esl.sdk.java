@@ -57,6 +57,7 @@ public class AccountPackageSettingsConverter {
         result.setOptionalNavigation(sdkAccountPackageSettings.getOptionalNavigation());
         result.setShowNseHelp(sdkAccountPackageSettings.getShowNseHelp());
         result.setShowNseLogoInIframe(sdkAccountPackageSettings.getShowNseLogoInIframe());
+        result.safeSetShowSpecifierDownload(sdkAccountPackageSettings.getShowSpecifierDownload());
         result.setShowNseOverview(sdkAccountPackageSettings.getShowNseOverview());
         result.setTitle(sdkAccountPackageSettings.getTitle());
         result.setProgressBar(sdkAccountPackageSettings.getProgressBar());
@@ -103,6 +104,7 @@ public class AccountPackageSettingsConverter {
         result.setOptionalNavigation(apiAccountPackageSettings.getOptionalNavigation());
         result.setShowNseHelp(apiAccountPackageSettings.getShowNseHelp());
         result.setShowNseLogoInIframe(apiAccountPackageSettings.getShowNseLogoInIframe());
+        result.setShowSpecifierDownload(apiAccountPackageSettings.getShowSpecifierDownload());
         result.setShowNseOverview(apiAccountPackageSettings.getShowNseOverview());
         result.setTitle(apiAccountPackageSettings.getTitle());
         result.setProgressBar(apiAccountPackageSettings.getProgressBar());

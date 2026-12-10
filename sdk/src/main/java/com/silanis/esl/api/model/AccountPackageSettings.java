@@ -54,6 +54,8 @@ public class AccountPackageSettings extends Model
     @JsonIgnore
     public static final String FIELD_SHOWNSELOGOINIFRAME = "showNseLogoInIframe";
     @JsonIgnore
+    public static final String FIELD_SHOWSPECIFIERDOWNLOAD = "showSpecifierDownload";
+    @JsonIgnore
     public static final String FIELD_SHOWNSEOVERVIEW = "showNseOverview";
     @JsonIgnore
     public static final String FIELD_TITLE = "title";
@@ -90,6 +92,8 @@ public class AccountPackageSettings extends Model
     protected Boolean _optionalNavigation = false;
     protected Boolean _showNseHelp = false;
     protected Boolean _showNseLogoInIframe = false;
+    // No default: when the account does not set it, the server applies its own default (off).
+    protected Boolean _showSpecifierDownload = null;
     protected Boolean _showNseOverview = false;
     protected Boolean _title = false;
     protected Boolean _progressBar = false;
@@ -517,6 +521,28 @@ public class AccountPackageSettings extends Model
     @JsonIgnore
     public boolean evalShowNseLogoInIframe(){
         return _showNseLogoInIframe == null ? true : _showNseLogoInIframe.booleanValue();
+    }
+
+    /**
+     * Shows or hides the download controls on the Specify Recipients page. It is not an access control.
+     */
+    public AccountPackageSettings setShowSpecifierDownload(Boolean value ){
+        SchemaSanitizer.throwOnNull(FIELD_SHOWSPECIFIERDOWNLOAD, value);
+        this._showSpecifierDownload = value;
+        setDirty(FIELD_SHOWSPECIFIERDOWNLOAD);
+        return this;
+    }
+    @JsonIgnore
+    public AccountPackageSettings safeSetShowSpecifierDownload(Boolean value ){
+        if ( value != null ) { this.setShowSpecifierDownload( value ); }
+        return this;
+    }
+    public Boolean getShowSpecifierDownload(){
+        return _showSpecifierDownload;
+    }
+    @JsonIgnore
+    public boolean evalShowSpecifierDownload(){
+        return _showSpecifierDownload != null && _showSpecifierDownload.booleanValue();
     }
 
     public AccountPackageSettings setShowNseOverview(Boolean value ){

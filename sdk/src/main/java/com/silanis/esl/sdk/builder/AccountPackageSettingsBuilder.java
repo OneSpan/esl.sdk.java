@@ -32,6 +32,7 @@ public class AccountPackageSettingsBuilder {
     private Boolean optionalNavigation = null;
     private Boolean showNseHelp = null;
     private Boolean showNseLogoInIframe = null;
+    private Boolean showSpecifierDownload = null;
     private Boolean showNseOverview = null;
     private Boolean title = null;
     private Boolean progressBar = null;
@@ -582,6 +583,35 @@ public class AccountPackageSettingsBuilder {
     }
 
     /**
+     * Enables showSpecifierDownload in AccountPackageSettings: shows the download controls on the
+     * Specify Recipients page, for the transactions of the account that do not set their own value.
+     * <p>
+     * The download controls let the specifier download the documents of the transaction.
+     * This setting is not an access control: it does not grant or remove access to the documents.
+     * <p>
+     * DEFAULT: DISABLED
+     * <p>
+     *
+     * @return This
+     */
+    public AccountPackageSettingsBuilder withShowSpecifierDownload() {
+        showSpecifierDownload = true;
+        return this;
+    }
+
+    /**
+     * Disables showSpecifierDownload in AccountPackageSettings: hides the download controls on the
+     * Specify Recipients page.
+     *
+     * @see #withShowSpecifierDownload()
+     * @return This
+     */
+    public AccountPackageSettingsBuilder withoutShowSpecifierDownload() {
+        showSpecifierDownload = false;
+        return this;
+    }
+
+    /**
      * Enables showNseOverview in AccountPackageSettings.
      * <p>
      * DEFAULT: DISABLED
@@ -759,6 +789,7 @@ public class AccountPackageSettingsBuilder {
         result.setOptionalNavigation(optionalNavigation);
         result.setShowNseHelp(showNseHelp);
         result.setShowNseLogoInIframe(showNseLogoInIframe);
+        result.setShowSpecifierDownload(showSpecifierDownload);
         result.setShowNseOverview(showNseOverview);
         result.setTitle(title);
         result.setProgressBar(progressBar);

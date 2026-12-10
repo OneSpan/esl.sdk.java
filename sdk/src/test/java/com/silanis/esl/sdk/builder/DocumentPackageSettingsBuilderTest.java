@@ -158,4 +158,22 @@ public class DocumentPackageSettingsBuilderTest {
         assertThat(NULL_ERROR_MSG, documentPackageSettings, notNullValue());
         assertTrue("Remote online notarization was not enabled.", documentPackageSettings.getRemoteOnlineNotarization());
     }
+
+    @Test
+    public void showSpecifierDownloadIsUnsetByDefault() {
+        DocumentPackageSettings documentPackageSettings = newDocumentPackageSettings().build();
+        assertThat("Show specifier download was set without a call.", documentPackageSettings.getShowSpecifierDownload(), nullValue());
+    }
+
+    @Test
+    public void withShowSpecifierDownload() {
+        DocumentPackageSettings documentPackageSettings = newDocumentPackageSettings().withShowSpecifierDownload().build();
+        assertThat("Show specifier download was not enabled.", documentPackageSettings.getShowSpecifierDownload(), is(true));
+    }
+
+    @Test
+    public void withoutShowSpecifierDownload() {
+        DocumentPackageSettings documentPackageSettings = newDocumentPackageSettings().withoutShowSpecifierDownload().build();
+        assertThat("Show specifier download was not disabled.", documentPackageSettings.getShowSpecifierDownload(), is(false));
+    }
 }
