@@ -6,18 +6,12 @@ import java.util.List;
 /**
  * A callback of the account.
  *
- * <p>{@code type} is {@code ACCOUNT} for the account-level callback and {@code CONNECTOR} for a connector's.
- *
  * <p>Secrets are never returned: the key, the OAuth client secret, and the values of custom headers and OAuth
  * parameters. Header and parameter names are returned.
- *
- * <p>{@code type}, {@code authType} and the OAuth settings are plain strings, and an event this SDK version does not
- * know is returned as an unrecognized {@link NotificationEvent}, so new server values do not break older SDKs.
  */
 public class CallbackConfiguration implements Serializable {
 
     private long id;
-    private String type;
     private String url;
     private String authType;
     private List<NotificationEvent> events;
@@ -32,14 +26,6 @@ public class CallbackConfiguration implements Serializable {
 
     public void setId(long id) {
         this.id = id;
-    }
-
-    public String getType() {
-        return type;
-    }
-
-    public void setType(String type) {
-        this.type = type;
     }
 
     public String getUrl() {

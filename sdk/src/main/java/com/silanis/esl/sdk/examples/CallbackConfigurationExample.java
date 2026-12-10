@@ -40,10 +40,10 @@ public class CallbackConfigurationExample extends SDKSample {
                 .withEvents("PACKAGE_CREATE", "PACKAGE_COMPLETE")
                 .build();
         // The account may already have its callback, e.g. from EventNotificationService; create would then fail with 409.
-        CallbackConfiguration account = findAccountCallback(service.getCallbackConfigurations());
-        saved = account == null
+        List<CallbackConfiguration> existing = service.getCallbackConfigurations();
+        saved = existing.isEmpty()
                 ? service.createCallbackConfiguration(request)
-                : service.replaceCallbackConfiguration(account.getId(), request);
+                : service.replaceCallbackConfiguration(existing.get(0).getId(), request);
 
         configurations = service.getCallbackConfigurations();
 
@@ -59,14 +59,5 @@ public class CallbackConfigurationExample extends SDKSample {
         disabled = service.disableCallbackConfiguration(saved.getId());
 
         service.deleteCallbackConfiguration(saved.getId());
-    }
-
-    private static CallbackConfiguration findAccountCallback(List<CallbackConfiguration> configurations) {
-        for (CallbackConfiguration configuration : configurations) {
-            if ("ACCOUNT".equals(configuration.getType())) {
-                return configuration;
-            }
-        }
-        return null;
     }
 }

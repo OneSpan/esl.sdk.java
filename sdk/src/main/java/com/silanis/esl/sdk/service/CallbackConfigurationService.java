@@ -24,11 +24,9 @@ import java.io.IOException;
 import java.util.List;
 
 /**
- * Manages the account's callbacks. Replaces the account-level methods of {@link EventNotificationService}.
+ * Manages the account's callback. Replaces the account-level methods of {@link EventNotificationService}.
  *
- * <p>An account has at most one account-level callback ({@code type} {@code ACCOUNT}) and may have callbacks set up
- * by connectors ({@code type} {@code CONNECTOR}). Connector callbacks can be read, replaced, enabled, disabled and
- * tested, but not created or deleted.
+ * <p>An account has at most one callback.
  *
  * <p>When the server answers with an HTTP error, methods throw {@link EslServerException}: its {@link ServerError}
  * has the HTTP status as {@code code} (for example 409 or 400) and the server's explanation as {@code message}.
@@ -43,7 +41,7 @@ public class CallbackConfigurationService extends EslComponent {
     }
 
     /**
-     * Returns all callbacks of the account: the account-level one first, if any, then the connector ones.
+     * Returns the account's callback: a list of at most one, empty if none is set.
      */
     public List<CallbackConfiguration> getCallbackConfigurations() {
         String path = new UrlTemplate(getBaseUrl()).urlFor(UrlTemplate.CALLBACK_CONFIGURATIONS_PATH).build();
@@ -92,7 +90,7 @@ public class CallbackConfigurationService extends EslComponent {
     }
 
     /**
-     * Replaces a callback, account-level or connector, with {@code request}. Its enabled state does not change.
+     * Replaces the callback with {@code request}. Its enabled state does not change.
      *
      * <p>Any property not set in {@code request} is cleared, except secrets: a secret left {@code null} keeps its
      * saved value, so you can read a callback, change it and replace it without sending its secrets again. Secrets
@@ -145,7 +143,7 @@ public class CallbackConfigurationService extends EslComponent {
     }
 
     /**
-     * Deletes the account-level callback. A connector callback cannot be deleted (409): disable it instead.
+     * Deletes the callback.
      */
     public void deleteCallbackConfiguration(long callbackId) {
         String message = "Could not delete the callback configuration.";

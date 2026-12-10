@@ -30,7 +30,6 @@ public final class CallbackConfigurationConverter {
     public static CallbackConfiguration toSDKCallbackConfiguration(PublicCallbackConfigurationView view) {
         CallbackConfiguration result = new CallbackConfiguration();
         result.setId(view.getId());
-        result.setType(view.getType());
         result.setUrl(view.getUrl());
         result.setAuthType(view.getAuthType());
         result.setEvents(toSDKEvents(view.getEvents()));

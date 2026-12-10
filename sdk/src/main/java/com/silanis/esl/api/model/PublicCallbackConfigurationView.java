@@ -8,7 +8,6 @@ import java.util.List;
 public class PublicCallbackConfigurationView {
 
     private Long id;
-    private String type;
     private String url;
     private String authType;
     private List<String> events;
@@ -23,14 +22,6 @@ public class PublicCallbackConfigurationView {
 
     public void setId(Long id) {
         this.id = id;
-    }
-
-    public String getType() {
-        return type;
-    }
-
-    public void setType(String type) {
-        this.type = type;
     }
 
     public String getUrl() {

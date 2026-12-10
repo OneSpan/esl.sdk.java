@@ -18,7 +18,6 @@ public class CallbackConfigurationExampleTest {
         CallbackConfigurationExample example = new CallbackConfigurationExample();
         example.run();
 
-        assertThat(example.saved.getType(), is("ACCOUNT"));
         assertThat(example.saved.getUrl(), is(URL));
         assertThat(example.saved.isEnabled(), is(true));
 

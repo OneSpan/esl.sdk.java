@@ -50,13 +50,13 @@ import static org.junit.Assert.fail;
 public class CallbackConfigurationServiceTest {
 
     private static final String CALLBACKS = "/api/notifications/v1/callback-configurations";
-    private static final String ACCOUNT_CALLBACK_JSON = "{\"id\":182,\"type\":\"ACCOUNT\",\"url\":\"https://example.com/cb\","
+    private static final String ACCOUNT_CALLBACK_JSON = "{\"id\":182,\"url\":\"https://example.com/cb\","
             + "\"authType\":\"OAUTH2_AUTH\",\"events\":[\"PACKAGE_COMPLETE\",\"PACKAGE_READY_FOR_COMPLETE\"],"
             + "\"customHeaderNames\":[\"X-Customer\"],\"mtlsEnabled\":true,\"enabled\":true,"
             + "\"oauth\":{\"grantType\":\"CLIENT_CREDENTIALS\",\"authMechanism\":\"HEADER\","
             + "\"authorizationServerUrl\":\"https://auth.example.com/token\",\"clientId\":\"cid\",\"scope\":null,"
             + "\"ignoreSsl\":false,\"customParameterNames\":[\"audience\"]}}";
-    private static final String CONNECTOR_CALLBACK_JSON = "{\"id\":1217,\"type\":\"CONNECTOR\",\"url\":\"https://example.com/dyn\","
+    private static final String DISABLED_CALLBACK_JSON = "{\"id\":182,\"url\":\"https://example.com/dyn\","
             + "\"authType\":\"BASIC_AUTH\",\"events\":[\"PACKAGE_CREATE\"],\"customHeaderNames\":[],"
             + "\"mtlsEnabled\":false,\"enabled\":false,\"oauth\":null}";
 
@@ -77,17 +77,14 @@ public class CallbackConfigurationServiceTest {
     }
 
     @Test
-    public void listsEveryCallbackWithItsType() {
-        stubFor(get(urlEqualTo(CALLBACKS)).willReturn(json(200, "[" + ACCOUNT_CALLBACK_JSON + "," + CONNECTOR_CALLBACK_JSON + "]")));
+    public void listsTheAccountCallback() {
+        stubFor(get(urlEqualTo(CALLBACKS)).willReturn(json(200, "[" + ACCOUNT_CALLBACK_JSON + "]")));
 
         List<CallbackConfiguration> callbacks = service.getCallbackConfigurations();
 
         verify(getRequestedFor(urlEqualTo(CALLBACKS)).withHeader("Authorization", equalTo("Basic api-key")));
-        assertThat(callbacks.size(), is(2));
-        assertThat(callbacks.get(0).getType(), is("ACCOUNT"));
-        assertThat(callbacks.get(1).getType(), is("CONNECTOR"));
-        assertThat(callbacks.get(1).getOauth(), nullValue());
-        assertThat(callbacks.get(1).isEnabled(), is(false));
+        assertThat(callbacks.size(), is(1));
+        assertThat(callbacks.get(0).getId(), is(182L));
     }
 
     @Test
@@ -169,21 +166,22 @@ public class CallbackConfigurationServiceTest {
 
     @Test
     public void disablesWithAPatchAndReturnsTheCallback() {
-        stubFor(patch(urlEqualTo(CALLBACKS + "/1217")).willReturn(json(200, CONNECTOR_CALLBACK_JSON)));
+        stubFor(patch(urlEqualTo(CALLBACKS + "/182")).willReturn(json(200, DISABLED_CALLBACK_JSON)));
 
-        CallbackConfiguration disabled = service.disableCallbackConfiguration(1217);
+        CallbackConfiguration disabled = service.disableCallbackConfiguration(182);
 
-        verify(patchRequestedFor(urlEqualTo(CALLBACKS + "/1217")).withRequestBody(equalToJson("{\"enabled\":false}")));
+        verify(patchRequestedFor(urlEqualTo(CALLBACKS + "/182")).withRequestBody(equalToJson("{\"enabled\":false}")));
         assertThat(disabled.isEnabled(), is(false));
+        assertThat(disabled.getOauth(), nullValue());
     }
 
     @Test
     public void enablesWithAPatch() {
-        stubFor(patch(urlEqualTo(CALLBACKS + "/1217")).willReturn(json(200, CONNECTOR_CALLBACK_JSON)));
+        stubFor(patch(urlEqualTo(CALLBACKS + "/182")).willReturn(json(200, ACCOUNT_CALLBACK_JSON)));
 
-        service.enableCallbackConfiguration(1217);
+        service.enableCallbackConfiguration(182);
 
-        verify(patchRequestedFor(urlEqualTo(CALLBACKS + "/1217")).withRequestBody(equalToJson("{\"enabled\":true}")));
+        verify(patchRequestedFor(urlEqualTo(CALLBACKS + "/182")).withRequestBody(equalToJson("{\"enabled\":true}")));
     }
 
     @Test
@@ -285,7 +283,6 @@ public class CallbackConfigurationServiceTest {
         CallbackConfiguration callback = service.getCallbackConfiguration(9);
         CallbackTestResult result = service.testCallbackConfiguration(CallbackTestRequest.forSavedCallback(9));
 
-        assertThat(callback.getType(), is("SOMETHING_NEW"));
         assertThat(callback.getAuthType(), is("NEW_AUTH"));
         assertThat(callback.getEvents().get(0).name(), is("NEW_EVENT"));
         assertThat(callback.getOauth().getGrantType(), is("NEW_GRANT"));
