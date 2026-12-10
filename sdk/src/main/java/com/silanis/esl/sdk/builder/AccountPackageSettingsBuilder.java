@@ -32,7 +32,7 @@ public class AccountPackageSettingsBuilder {
     private Boolean optionalNavigation = null;
     private Boolean showNseHelp = null;
     private Boolean showNseLogoInIframe = null;
-    private Boolean allowSpecifierDownload = null;
+    private Boolean showSpecifierDownload = null;
     private Boolean showNseOverview = null;
     private Boolean title = null;
     private Boolean progressBar = null;
@@ -583,7 +583,7 @@ public class AccountPackageSettingsBuilder {
     }
 
     /**
-     * Enables allowSpecifierDownload in AccountPackageSettings: shows the download controls on the
+     * Enables showSpecifierDownload in AccountPackageSettings: shows the download controls on the
      * Specify Recipients page, for the transactions of the account that do not set their own value.
      * <p>
      * The download controls let the specifier download the documents of the transaction.
@@ -594,20 +594,20 @@ public class AccountPackageSettingsBuilder {
      *
      * @return This
      */
-    public AccountPackageSettingsBuilder withAllowSpecifierDownload() {
-        allowSpecifierDownload = true;
+    public AccountPackageSettingsBuilder withShowSpecifierDownload() {
+        showSpecifierDownload = true;
         return this;
     }
 
     /**
-     * Disables allowSpecifierDownload in AccountPackageSettings: hides the download controls on the
+     * Disables showSpecifierDownload in AccountPackageSettings: hides the download controls on the
      * Specify Recipients page.
      *
-     * @see #withAllowSpecifierDownload()
+     * @see #withShowSpecifierDownload()
      * @return This
      */
-    public AccountPackageSettingsBuilder withoutAllowSpecifierDownload() {
-        allowSpecifierDownload = false;
+    public AccountPackageSettingsBuilder withoutShowSpecifierDownload() {
+        showSpecifierDownload = false;
         return this;
     }
 
@@ -789,7 +789,7 @@ public class AccountPackageSettingsBuilder {
         result.setOptionalNavigation(optionalNavigation);
         result.setShowNseHelp(showNseHelp);
         result.setShowNseLogoInIframe(showNseLogoInIframe);
-        result.setAllowSpecifierDownload(allowSpecifierDownload);
+        result.setShowSpecifierDownload(showSpecifierDownload);
         result.setShowNseOverview(showNseOverview);
         result.setTitle(title);
         result.setProgressBar(progressBar);

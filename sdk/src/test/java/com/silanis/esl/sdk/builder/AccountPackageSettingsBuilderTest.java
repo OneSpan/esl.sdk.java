@@ -11,20 +11,20 @@ import static org.hamcrest.Matchers.nullValue;
 public class AccountPackageSettingsBuilderTest {
 
     @Test
-    public void allowSpecifierDownloadIsUnsetByDefault() {
+    public void showSpecifierDownloadIsUnsetByDefault() {
         AccountPackageSettings accountPackageSettings = newAccountPackageSettings().build();
-        assertThat("Allow specifier download was set without a call.", accountPackageSettings.getAllowSpecifierDownload(), nullValue());
+        assertThat("Show specifier download was set without a call.", accountPackageSettings.getShowSpecifierDownload(), nullValue());
     }
 
     @Test
-    public void withAllowSpecifierDownload() {
-        AccountPackageSettings accountPackageSettings = newAccountPackageSettings().withAllowSpecifierDownload().build();
-        assertThat("Allow specifier download was not enabled.", accountPackageSettings.getAllowSpecifierDownload(), is(true));
+    public void withShowSpecifierDownload() {
+        AccountPackageSettings accountPackageSettings = newAccountPackageSettings().withShowSpecifierDownload().build();
+        assertThat("Show specifier download was not enabled.", accountPackageSettings.getShowSpecifierDownload(), is(true));
     }
 
     @Test
-    public void withoutAllowSpecifierDownload() {
-        AccountPackageSettings accountPackageSettings = newAccountPackageSettings().withoutAllowSpecifierDownload().build();
-        assertThat("Allow specifier download was not disabled.", accountPackageSettings.getAllowSpecifierDownload(), is(false));
+    public void withoutShowSpecifierDownload() {
+        AccountPackageSettings accountPackageSettings = newAccountPackageSettings().withoutShowSpecifierDownload().build();
+        assertThat("Show specifier download was not disabled.", accountPackageSettings.getShowSpecifierDownload(), is(false));
     }
 }

@@ -45,7 +45,7 @@ public class DocumentPackageSettingsBuilder {
     private AttachmentFlow attachmentFlow = null;
     private Boolean showNseOverview = null;
     private Boolean showNseLogoInIframe = null;
-    private Boolean allowSpecifierDownload = null;
+    private Boolean showSpecifierDownload = null;
 
     private String linkText = null;
     private String linkTooltip = null;
@@ -597,19 +597,19 @@ public class DocumentPackageSettingsBuilder {
      *
      * @return This
      */
-    public DocumentPackageSettingsBuilder withAllowSpecifierDownload() {
-        this.allowSpecifierDownload = true;
+    public DocumentPackageSettingsBuilder withShowSpecifierDownload() {
+        this.showSpecifierDownload = true;
         return this;
     }
 
     /**
      * Hide the download controls on the Specify Recipients page.
      *
-     * @see #withAllowSpecifierDownload()
+     * @see #withShowSpecifierDownload()
      * @return This
      */
-    public DocumentPackageSettingsBuilder withoutAllowSpecifierDownload() {
-        this.allowSpecifierDownload = false;
+    public DocumentPackageSettingsBuilder withoutShowSpecifierDownload() {
+        this.showSpecifierDownload = false;
         return this;
     }
     /**
@@ -654,7 +654,7 @@ public class DocumentPackageSettingsBuilder {
         result.setExpandLeftMenu(expandLeftMenu);
         result.setShowNseOverview(showNseOverview);
         result.setShowNseLogoInIframe(showNseLogoInIframe);
-        result.setAllowSpecifierDownload(allowSpecifierDownload);
+        result.setShowSpecifierDownload(showSpecifierDownload);
         result.getIntegrationFrameworkWorkflows().addAll(integrationFrameworkWorkflows);
 
         return result;

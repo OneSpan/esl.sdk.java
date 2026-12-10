@@ -38,7 +38,7 @@ public class DocumentPackageSettings {
     private AttachmentFlow attachmentFlow = null;
     private Boolean showNseOverview = null;
     private Boolean showNseLogoInIframe = null;
-    private Boolean allowSpecifierDownload = null;
+    private Boolean showSpecifierDownload = null;
 
     private CeremonyLayoutSettings ceremonyLayoutSettings = null;
     private List<IntegrationFrameworkWorkflow> integrationFrameworkWorkflows = new ArrayList<>();
@@ -303,7 +303,7 @@ public class DocumentPackageSettings {
         this.showNseLogoInIframe = enable;
     }
 
-    public Boolean getAllowSpecifierDownload() { return allowSpecifierDownload; }
+    public Boolean getShowSpecifierDownload() { return showSpecifierDownload; }
 
     /**
      * Shows or hides the download controls on the Specify Recipients page.
@@ -311,7 +311,7 @@ public class DocumentPackageSettings {
      *
      * @param allow true to show the download controls, false to hide them, null to keep the account default
      */
-    public void setAllowSpecifierDownload(Boolean allow) {
-        this.allowSpecifierDownload = allow;
+    public void setShowSpecifierDownload(Boolean allow) {
+        this.showSpecifierDownload = allow;
     }
 }

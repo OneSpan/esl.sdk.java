@@ -28,7 +28,7 @@ public class AccountPackageSettings
     private Boolean optionalNavigation;
     private Boolean showNseHelp;
     private Boolean showNseLogoInIframe;
-    private Boolean allowSpecifierDownload;
+    private Boolean showSpecifierDownload;
     private Boolean showNseOverview;
     private Boolean title;
     private Boolean progressBar;
@@ -213,8 +213,8 @@ public class AccountPackageSettings
         this.showNseLogoInIframe = showNseLogoInIframe;
     }
 
-    public Boolean getAllowSpecifierDownload() {
-        return allowSpecifierDownload;
+    public Boolean getShowSpecifierDownload() {
+        return showSpecifierDownload;
     }
 
     /**
@@ -222,11 +222,11 @@ public class AccountPackageSettings
      * account that do not set their own value. It is not an access control: it does not grant or remove
      * access to the documents.
      *
-     * @param allowSpecifierDownload true to show the download controls, false to hide them, null to keep the
+     * @param showSpecifierDownload true to show the download controls, false to hide them, null to keep the
      *                               value of the server (disabled when the account does not set it)
      */
-    public void setAllowSpecifierDownload(Boolean allowSpecifierDownload) {
-        this.allowSpecifierDownload = allowSpecifierDownload;
+    public void setShowSpecifierDownload(Boolean showSpecifierDownload) {
+        this.showSpecifierDownload = showSpecifierDownload;
     }
 
     public Boolean getShowNseOverview() {

@@ -156,20 +156,20 @@ public class DocumentPackageSettingsBuilderTest {
     }
 
     @Test
-    public void allowSpecifierDownloadIsUnsetByDefault() {
+    public void showSpecifierDownloadIsUnsetByDefault() {
         DocumentPackageSettings documentPackageSettings = newDocumentPackageSettings().build();
-        assertThat("Allow specifier download was set without a call.", documentPackageSettings.getAllowSpecifierDownload(), nullValue());
+        assertThat("Show specifier download was set without a call.", documentPackageSettings.getShowSpecifierDownload(), nullValue());
     }
 
     @Test
-    public void withAllowSpecifierDownload() {
-        DocumentPackageSettings documentPackageSettings = newDocumentPackageSettings().withAllowSpecifierDownload().build();
-        assertThat("Allow specifier download was not enabled.", documentPackageSettings.getAllowSpecifierDownload(), is(true));
+    public void withShowSpecifierDownload() {
+        DocumentPackageSettings documentPackageSettings = newDocumentPackageSettings().withShowSpecifierDownload().build();
+        assertThat("Show specifier download was not enabled.", documentPackageSettings.getShowSpecifierDownload(), is(true));
     }
 
     @Test
-    public void withoutAllowSpecifierDownload() {
-        DocumentPackageSettings documentPackageSettings = newDocumentPackageSettings().withoutAllowSpecifierDownload().build();
-        assertThat("Allow specifier download was not disabled.", documentPackageSettings.getAllowSpecifierDownload(), is(false));
+    public void withoutShowSpecifierDownload() {
+        DocumentPackageSettings documentPackageSettings = newDocumentPackageSettings().withoutShowSpecifierDownload().build();
+        assertThat("Show specifier download was not disabled.", documentPackageSettings.getShowSpecifierDownload(), is(false));
     }
 }
