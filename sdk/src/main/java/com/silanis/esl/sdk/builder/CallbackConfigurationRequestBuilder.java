@@ -99,7 +99,7 @@ public class CallbackConfigurationRequestBuilder {
 
     /**
      * Sets whether OneSpan presents its client certificate on each callback. Your endpoint must then trust
-     * {@link com.silanis.esl.sdk.service.CallbackConfigurationService#getClientCertificateIntermediate()}.
+     * {@link com.silanis.esl.sdk.service.CallbackConfigurationService#getCallbackIntermediateCertificate()}.
      */
     public CallbackConfigurationRequestBuilder withMtlsEnabled(boolean mtlsEnabled) {
         this.mtlsEnabled = mtlsEnabled;

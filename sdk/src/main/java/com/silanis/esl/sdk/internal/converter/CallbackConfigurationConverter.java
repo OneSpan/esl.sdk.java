@@ -10,12 +10,12 @@ import com.silanis.esl.api.model.PublicCallbackTestForm;
 import com.silanis.esl.api.model.PublicIntermediateCertificateView;
 import com.silanis.esl.sdk.CallbackConfiguration;
 import com.silanis.esl.sdk.CallbackConfigurationRequest;
+import com.silanis.esl.sdk.CallbackIntermediateCertificate;
 import com.silanis.esl.sdk.CallbackOAuthRequest;
 import com.silanis.esl.sdk.CallbackOAuthSettings;
 import com.silanis.esl.sdk.CallbackTestRequest;
 import com.silanis.esl.sdk.CallbackTestResponse;
 import com.silanis.esl.sdk.CallbackTestResult;
-import com.silanis.esl.sdk.ClientCertificateIntermediate;
 import com.silanis.esl.sdk.NotificationEvent;
 
 import java.util.ArrayList;
@@ -41,7 +41,7 @@ public final class CallbackConfigurationConverter {
     }
 
     public static List<CallbackConfiguration> toSDKCallbackConfigurations(List<PublicCallbackConfigurationView> views) {
-        List<CallbackConfiguration> result = new ArrayList<CallbackConfiguration>();
+        List<CallbackConfiguration> result = new ArrayList<>();
         for (PublicCallbackConfigurationView view : views) {
             result.add(toSDKCallbackConfiguration(view));
         }
@@ -78,8 +78,8 @@ public final class CallbackConfigurationConverter {
         return result;
     }
 
-    public static ClientCertificateIntermediate toSDKClientCertificateIntermediate(PublicIntermediateCertificateView view) {
-        ClientCertificateIntermediate result = new ClientCertificateIntermediate();
+    public static CallbackIntermediateCertificate toSDKCallbackIntermediateCertificate(PublicIntermediateCertificateView view) {
+        CallbackIntermediateCertificate result = new CallbackIntermediateCertificate();
         result.setChainPem(view.getChainPem());
         result.setSubject(view.getSubject());
         result.setIssuer(view.getIssuer());
@@ -146,7 +146,7 @@ public final class CallbackConfigurationConverter {
         if (values == null) {
             return null;
         }
-        List<NamedValue> result = new ArrayList<NamedValue>();
+        List<NamedValue> result = new ArrayList<>();
         for (Map.Entry<String, String> entry : values.entrySet()) {
             result.add(new NamedValue(entry.getKey(), entry.getValue()));
         }

@@ -2,6 +2,8 @@ package com.silanis.esl.sdk;
 
 import com.silanis.esl.api.model.Entity;
 
+import java.util.List;
+
 /**
  * Created by chi-wing on 5/28/14.
  */
@@ -12,6 +14,7 @@ public class ServerError {
     private String messageKey;
     private String name;
     private String technical;
+    private List<ValidationError> errors;
 
     public ServerError(){}
 
@@ -70,5 +73,13 @@ public class ServerError {
 
     public void setTechnical(String technical) {
         this.technical = technical;
+    }
+
+    public List<ValidationError> getErrors() {
+        return errors;
+    }
+
+    public void setErrors(List<ValidationError> errors) {
+        this.errors = errors;
     }
 }

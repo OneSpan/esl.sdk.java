@@ -45,6 +45,11 @@ public class NotificationEvent extends EslEnumeration {
     public static final NotificationEvent RECIPIENT_OPT_OUT_SMS = new NotificationEvent("RECIPIENT_OPT_OUT_SMS", "RECIPIENT_OPT_OUT_SMS", 35);
     public static final NotificationEvent PACKAGE_SMS_NOTIFICATIONS_LIMIT_REACHED = new NotificationEvent("PACKAGE_SMS_NOTIFICATIONS_LIMIT_REACHED", "PACKAGE_SMS_NOTIFICATIONS_LIMIT_REACHED", 36);
     public static final NotificationEvent RECIPIENT_BLOCKED = new NotificationEvent("RECIPIENT_BLOCKED", "RECIPIENT_BLOCKED", 37);
+    public static final NotificationEvent ATTACHMENTS_SUBMITTED = new NotificationEvent("ATTACHMENTS_SUBMITTED", "ATTACHMENTS_SUBMITTED", 38);
+    public static final NotificationEvent ATTACHMENTS_REVIEW_REQUIRED = new NotificationEvent("ATTACHMENTS_REVIEW_REQUIRED", "ATTACHMENTS_REVIEW_REQUIRED", 39);
+    public static final NotificationEvent ATTACHMENT_ACCEPTED = new NotificationEvent("ATTACHMENT_ACCEPTED", "ATTACHMENT_ACCEPTED", 40);
+    public static final NotificationEvent ATTACHMENT_REJECTED = new NotificationEvent("ATTACHMENT_REJECTED", "ATTACHMENT_REJECTED", 41);
+    public static final NotificationEvent ATTACHMENTS_RELEASED = new NotificationEvent("ATTACHMENTS_RELEASED", "ATTACHMENTS_RELEASED", 42);
 
     /**
      * DO NOT USE! This is an internal implementation concern. It is there to avoid crashes in existing code when new values are added to the enumerations
@@ -52,7 +57,7 @@ public class NotificationEvent extends EslEnumeration {
      * @deprecated Please upgrade your SDK version to support new types in this enumeration.
      */
     @Deprecated
-    public static final NotificationEvent UNRECOGNIZED(String unknownValue){
+    public static NotificationEvent UNRECOGNIZED(String unknownValue){
         log.warning(String.format("Unknown API Callback Event(%s). The upgrade is required.", unknownValue));
         return new NotificationEvent(unknownValue, unknownValue, values().length);
     }
@@ -98,6 +103,11 @@ public class NotificationEvent extends EslEnumeration {
         sdkValues.put(RECIPIENT_OPT_OUT_SMS.name(), RECIPIENT_OPT_OUT_SMS);
         sdkValues.put(PACKAGE_SMS_NOTIFICATIONS_LIMIT_REACHED.name(), PACKAGE_SMS_NOTIFICATIONS_LIMIT_REACHED);
         sdkValues.put(RECIPIENT_BLOCKED.name(), RECIPIENT_BLOCKED);
+        sdkValues.put(ATTACHMENTS_SUBMITTED.name(), ATTACHMENTS_SUBMITTED);
+        sdkValues.put(ATTACHMENTS_REVIEW_REQUIRED.name(), ATTACHMENTS_REVIEW_REQUIRED);
+        sdkValues.put(ATTACHMENT_ACCEPTED.name(), ATTACHMENT_ACCEPTED);
+        sdkValues.put(ATTACHMENT_REJECTED.name(), ATTACHMENT_REJECTED);
+        sdkValues.put(ATTACHMENTS_RELEASED.name(), ATTACHMENTS_RELEASED);
     }
 
     private NotificationEvent(String apiValue, String sdkValue, int index) {

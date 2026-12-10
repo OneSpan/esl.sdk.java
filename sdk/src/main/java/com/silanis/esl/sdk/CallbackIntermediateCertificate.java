@@ -8,7 +8,7 @@ import java.util.Date;
  * <p>Add {@link #getChainPem()} to the callback endpoint's trust store. Every other property describes the
  * intermediate itself; {@code status} is {@code VALID}, {@code EXPIRED} or {@code NOT_YET_VALID}.
  */
-public class ClientCertificateIntermediate {
+public class CallbackIntermediateCertificate {
 
     private String chainPem;
     private String subject;

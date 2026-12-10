@@ -2,17 +2,19 @@ package com.silanis.esl.sdk.service;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.databind.node.MissingNode;
 import com.silanis.esl.api.model.CallbackTestResultView;
 import com.silanis.esl.api.model.PublicCallbackConfigurationView;
 import com.silanis.esl.api.model.PublicCallbackUpdateForm;
 import com.silanis.esl.api.model.PublicIntermediateCertificateView;
 import com.silanis.esl.sdk.CallbackConfiguration;
 import com.silanis.esl.sdk.CallbackConfigurationRequest;
+import com.silanis.esl.sdk.CallbackIntermediateCertificate;
 import com.silanis.esl.sdk.CallbackTestRequest;
 import com.silanis.esl.sdk.CallbackTestResult;
-import com.silanis.esl.sdk.ClientCertificateIntermediate;
 import com.silanis.esl.sdk.EslException;
 import com.silanis.esl.sdk.ServerError;
+import com.silanis.esl.sdk.ValidationError;
 import com.silanis.esl.sdk.internal.EslServerException;
 import com.silanis.esl.sdk.internal.RequestException;
 import com.silanis.esl.sdk.internal.RestClient;
@@ -21,6 +23,7 @@ import com.silanis.esl.sdk.internal.UrlTemplate;
 import com.silanis.esl.sdk.internal.converter.CallbackConfigurationConverter;
 
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.List;
 
 /**
@@ -29,7 +32,8 @@ import java.util.List;
  * <p>An account has at most one callback.
  *
  * <p>When the server answers with an HTTP error, methods throw {@link EslServerException}: its {@link ServerError}
- * has the HTTP status as {@code code} (for example 409 or 400) and the server's explanation as {@code message}.
+ * has the HTTP status as {@code code} (for example 409 or 400), the server's explanation as {@code message} and, for a
+ * 400, the refused properties as {@code errors}.
  * Other failures throw {@link EslException}.
  */
 public class CallbackConfigurationService extends EslComponent {
@@ -179,12 +183,12 @@ public class CallbackConfigurationService extends EslComponent {
      * Returns the OneSpan intermediate CA certificate your callback endpoint must trust to accept mTLS callbacks.
      * Fails with a 404 when mTLS callbacks are not enabled.
      */
-    public ClientCertificateIntermediate getClientCertificateIntermediate() {
+    public CallbackIntermediateCertificate getCallbackIntermediateCertificate() {
         String path = new UrlTemplate(getBaseUrl()).urlFor(UrlTemplate.CLIENT_CERTIFICATE_INTERMEDIATE_PATH).build();
-        String message = "Could not get the client certificate intermediate.";
+        String message = "Could not get the callback intermediate certificate.";
         try {
             String response = getClient().get(path);
-            return CallbackConfigurationConverter.toSDKClientCertificateIntermediate(
+            return CallbackConfigurationConverter.toSDKCallbackIntermediateCertificate(
                     Serialization.fromJson(response, PublicIntermediateCertificateView.class));
         } catch (RequestException e) {
             throw serverException(message, e);
@@ -208,19 +212,30 @@ public class CallbackConfigurationService extends EslComponent {
         ServerError serverError = e.getServerError();
         serverError.setCode(e.getStatusCode());
         // These endpoints return RFC 9457 problem details, but a proxy in front may still return the classic Error body.
-        String problemMessage = problemMessage(e.getDetails());
+        JsonNode problem = readProblem(e.getDetails());
+        String problemMessage = problem.path("detail").asText(problem.path("title").asText(null));
         if (problemMessage != null) {
             serverError.setMessage(problemMessage);
+        }
+        if (problem.has("errors")) {
+            serverError.setErrors(toValidationErrors(problem.get("errors")));
         }
         return new EslServerException(message, e, serverError);
     }
 
-    private static String problemMessage(String body) {
+    private static JsonNode readProblem(String body) {
         try {
-            JsonNode problem = MAPPER.readTree(body);
-            return problem.path("detail").asText(problem.path("title").asText(null));
+            return MAPPER.readTree(body);
         } catch (IOException e) {
-            return null;
+            return MissingNode.getInstance();
         }
+    }
+
+    private static List<ValidationError> toValidationErrors(JsonNode errors) {
+        List<ValidationError> result = new ArrayList<>();
+        for (JsonNode error : errors) {
+            result.add(new ValidationError(error.path("field").asText(null), error.path("code").asText(null)));
+        }
+        return result;
     }
 }

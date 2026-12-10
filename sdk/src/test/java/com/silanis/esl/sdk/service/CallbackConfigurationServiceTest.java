@@ -3,10 +3,10 @@ package com.silanis.esl.sdk.service;
 import com.github.tomakehurst.wiremock.WireMockServer;
 import com.github.tomakehurst.wiremock.client.WireMock;
 import com.silanis.esl.sdk.CallbackConfiguration;
+import com.silanis.esl.sdk.CallbackIntermediateCertificate;
 import com.silanis.esl.sdk.CallbackOAuthSettings;
 import com.silanis.esl.sdk.CallbackTestRequest;
 import com.silanis.esl.sdk.CallbackTestResult;
-import com.silanis.esl.sdk.ClientCertificateIntermediate;
 import com.silanis.esl.sdk.NotificationEvent;
 import com.silanis.esl.sdk.ServerError;
 import com.silanis.esl.sdk.internal.EslServerException;
@@ -240,14 +240,14 @@ public class CallbackConfigurationServiceTest {
     }
 
     @Test
-    public void getsTheClientCertificateIntermediate() {
+    public void getsTheCallbackIntermediateCertificate() {
         stubFor(get(urlEqualTo("/api/notifications/v1/client-certificate/intermediate")).willReturn(json(200,
                 "{\"chainPem\":\"-----BEGIN CERTIFICATE-----\",\"subject\":\"CN=OneSpan\",\"issuer\":\"CN=Root\","
                         + "\"serialNumber\":\"3A:7B\",\"sha256Fingerprint\":\"AB:CD\",\"notBefore\":\"2026-01-01T00:00:00Z\","
                         + "\"notAfter\":\"2027-01-01T00:00:00Z\",\"keyAlgorithm\":\"EC P-256\","
                         + "\"signatureAlgorithm\":\"SHA256withECDSA\",\"status\":\"VALID\"}")));
 
-        ClientCertificateIntermediate certificate = service.getClientCertificateIntermediate();
+        CallbackIntermediateCertificate certificate = service.getCallbackIntermediateCertificate();
 
         assertThat(certificate.getChainPem(), is("-----BEGIN CERTIFICATE-----"));
         assertThat(certificate.getSubject(), is("CN=OneSpan"));
@@ -298,6 +298,23 @@ public class CallbackConfigurationServiceTest {
 
         assertThat(error.getCode(), is(400));
         assertThat(error.getMessage(), is("Illegal character in path"));
+    }
+
+    @Test
+    public void aValidationProblemCarriesItsErrors() {
+        stubFor(post(urlEqualTo(CALLBACKS)).willReturn(aResponse().withStatus(400)
+                .withHeader("Content-Type", "application/problem+json")
+                .withBody("{\"status\":400,\"title\":\"Bad Request\",\"detail\":\"Invalid request content.\","
+                        + "\"errors\":[{\"field\":\"url\",\"code\":\"blocked\"},{\"field\":null,\"code\":\"empty\"}]}")));
+
+        ServerError error = serverErrorOf(() -> service.createCallbackConfiguration(newCallbackConfigurationRequest().build()));
+
+        assertThat(error.getCode(), is(400));
+        assertThat(error.getErrors().size(), is(2));
+        assertThat(error.getErrors().get(0).getField(), is("url"));
+        assertThat(error.getErrors().get(0).getCode(), is("blocked"));
+        assertThat(error.getErrors().get(1).getField(), nullValue());
+        assertThat(error.getErrors().get(1).getCode(), is("empty"));
     }
 
     @Test
@@ -354,6 +371,7 @@ public class CallbackConfigurationServiceTest {
         assertThat(error.getCode(), is(401));
         assertThat(error.getMessage(), is("Invalid api key"));
         assertThat(error.getMessageKey(), is("error.unauthorised.noSession"));
+        assertThat(error.getErrors(), nullValue());
     }
 
     @Test
