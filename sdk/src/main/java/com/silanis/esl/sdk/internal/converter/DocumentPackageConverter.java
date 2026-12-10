@@ -72,6 +72,7 @@ public class DocumentPackageConverter {
                 .safeSetDue(sdkPackage.getExpiryDate())
                 .safeSetAutocomplete(sdkPackage.getAutocomplete())
                 .safeSetNotarized(sdkPackage.getNotarized())
+                .safeSetNotaryRoleId(sdkPackage.getNotaryRoleId())
                 .safeSetTrashed(sdkPackage.getTrashed());
 
         if (sdkPackage.getId() != null) {
@@ -207,6 +208,11 @@ public class DocumentPackageConverter {
 
         if (apiPackage.getNotarized() != null) {
             packageBuilder.withNotarized(apiPackage.getNotarized());
+        }
+
+        // The API gives an empty id to a package with no notary
+        if (apiPackage.getNotaryRoleId() != null && !apiPackage.getNotaryRoleId().isEmpty()) {
+            packageBuilder.withNotaryRoleId(apiPackage.getNotaryRoleId());
         }
 
         if (apiPackage.getTrashed() != null) {

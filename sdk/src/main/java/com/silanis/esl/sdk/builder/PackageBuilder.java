@@ -18,6 +18,7 @@ public class PackageBuilder {
     private Date expiryDate;
     private String packageMessage = null;
     private Boolean notarized;
+    private String notaryRoleId;
     private Boolean trashed;
     private PackageId id;
     private PackageStatus status;
@@ -114,6 +115,17 @@ public class PackageBuilder {
         return this;
     }
 
+    /**
+     * Sets the notary of a notarized package.
+     *
+     * @param notaryRoleId the id of the notary's role: the custom id of the signer who is the notary
+     * @return the package builder itself
+     */
+    public PackageBuilder withNotaryRoleId( String notaryRoleId ) {
+        this.notaryRoleId = notaryRoleId;
+        return this;
+    }
+
     public PackageBuilder withTrashed( Boolean trashed ) {
         this.trashed = trashed;
         return this;
@@ -161,6 +173,10 @@ public class PackageBuilder {
 
         if ( notarized != null ) {
             documentPackage.setNotarized(notarized);
+        }
+
+        if ( notaryRoleId != null ) {
+            documentPackage.setNotaryRoleId(notaryRoleId);
         }
 
         if ( trashed != null ) {

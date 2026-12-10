@@ -78,6 +78,7 @@ public class DocumentPackageSettingsConverter {
         }
         ceremonySettings.safeSetShowNseOverview(sdkPackageSettings.getShowNseOverview());
         ceremonySettings.safeSetShowNseLogoInIframe(sdkPackageSettings.getShowNseLogoInIframe());
+        ceremonySettings.safeSetRemoteOnlineNotarization(sdkPackageSettings.getRemoteOnlineNotarization());
         ceremonySettings.safeSetShowSpecifierDownload(sdkPackageSettings.getShowSpecifierDownload());
 
         if (sdkPackageSettings.getEnableFirstAffidavit() != null) {
@@ -232,6 +233,8 @@ public class DocumentPackageSettingsConverter {
         if (apiPackageSettings.getCeremony().getShowNseLogoInIframe() != null)
             result.setShowNseLogoInIframe(apiPackageSettings.getCeremony().getShowNseLogoInIframe());
 
+        if (apiPackageSettings.getCeremony().getRemoteOnlineNotarization() != null)
+            result.setRemoteOnlineNotarization(apiPackageSettings.getCeremony().getRemoteOnlineNotarization());
         if (apiPackageSettings.getCeremony().getShowSpecifierDownload() != null)
             result.setShowSpecifierDownload(apiPackageSettings.getCeremony().getShowSpecifierDownload());
 

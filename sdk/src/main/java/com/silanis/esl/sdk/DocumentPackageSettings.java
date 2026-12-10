@@ -38,6 +38,7 @@ public class DocumentPackageSettings {
     private AttachmentFlow attachmentFlow = null;
     private Boolean showNseOverview = null;
     private Boolean showNseLogoInIframe = null;
+    private Boolean remoteOnlineNotarization = null;
     private Boolean showSpecifierDownload = null;
 
     private CeremonyLayoutSettings ceremonyLayoutSettings = null;
@@ -301,6 +302,12 @@ public class DocumentPackageSettings {
 
     public void setShowNseLogoInIframe(Boolean enable) {
         this.showNseLogoInIframe = enable;
+    }
+
+    public Boolean getRemoteOnlineNotarization() { return remoteOnlineNotarization; }
+
+    public void setRemoteOnlineNotarization(Boolean enable) {
+        this.remoteOnlineNotarization = enable;
     }
 
     public Boolean getShowSpecifierDownload() { return showSpecifierDownload; }
